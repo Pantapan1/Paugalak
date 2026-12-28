@@ -1,0 +1,46 @@
+{
+  "hero": {
+    "kicker": "✦ Независимая студия визуальных новелл RL™",
+    "title": "Истории, где каждый выбор освещает путь среди звёзд",
+    "desc": "Добро пожаловать в официальный сайт RL™ Studio. Здесь публикуются наши релизы, хроники разработки и прямые загрузки из репозитория GitHub.",
+    "btn1": "Смотреть новеллы",
+    "btn2": "Блог студии",
+    "bgUrl": "",
+    "sections": [
+      "hero",
+      "games",
+      "blog",
+      "socials"
+    ]
+  },
+  "socials": {
+    "telegram": ""
+  },
+  "announcement": "",
+  "atmosphere": {
+    "normalDayMode": "classic",
+    "globalMode": "auto",
+    "forcedTheme": "default",
+    "particlesEnabled": true,
+    "ribbonEnabled": true,
+    "decorEnabled": true,
+    "musicAdapt": true,
+    "disabledHolidays": [],
+    "customHolidays": []
+  },
+  "audio": {
+    "tracks": []
+  },
+  "shield": {
+    "gate": false,
+    "copy": true
+  },
+  "ownerAuth": null,
+  "ownerDevices": [],
+  "ownerLogs": [],
+  "seo": {
+    "domain": "",
+    "title": "RL™ Studio — Официальный сайт студии визуальных новелл",
+    "desc": "RL™ Studio — независимая студия атмосферных визуальных новелл."
+  }
+}
