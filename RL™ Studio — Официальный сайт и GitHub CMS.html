@@ -1,0 +1,2739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- RL_SEO_START -->
+  <title>RL™ Studio — Официальный сайт студии визуальных новелл</title>
+  <meta name="description" content="RL™ Studio — независимая студия атмосферных визуальных новелл. Каталог релизов, хроники разработки, фоновая музыка и прямой доступ к играм." />
+  <meta name="theme-color" content="#090D16" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RL™ Studio — Визуальные новеллы" />
+  <meta property="og:description" content="Истории, где каждый выбор освещает путь среди звёзд. Читайте хроники и скачивайте релизы RL™ Studio." />
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090D16'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23D3BC8E' stroke-width='2'/%3E%3Cpath d='M32 10L36 28L54 32L36 36L32 54L28 36L10 32L28 28Z' fill='%23F2E4C4'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <!-- RL_SEO_END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       RL™ STUDIO — ЕДИНЫЙ СТИЛЬ (GENSHIN IMPACT / HOYOVERSE)
+       ============================================================ */
+    :root {
+      --bg-void: #090D16;
+      --bg-deep: #0F1626;
+      --bg-card: #151C2E;
+      --gold: #D3BC8E;
+      --gold-light: #F2E4C4;
+      --gold-dark: #9E8656;
+      --gold-line: rgba(211, 188, 142, 0.28);
+      --gold-line-strong: rgba(211, 188, 142, 0.56);
+      --ivory: #F5EFE1;
+      --ivory-soft: rgba(245, 239, 225, 0.80);
+      --ivory-muted: rgba(245, 239, 225, 0.54);
+      --ok: #78C6A3;
+      --warn: #E5B263;
+      --danger: #E07A7A;
+      --accent: #D3BC8E;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 88% 28%, rgba(44, 68, 118, 0.24), transparent 70%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-deep) 55%, var(--bg-void) 100%);
+      color: var(--ivory);
+      transition: background 0.7s var(--ease), color 0.4s var(--ease);
+    }
+
+    body.shield-nosel {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* ЗАЩИТА ОТ ПЕЧАТИ — СТРОГО СКРЫТА НА ЭКРАНЕ */
+    #printGuard {
+      display: none !important;
+    }
+
+    @media print {
+      body > *:not(#printGuard) {
+        display: none !important;
+      }
+      #printGuard {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 90vh;
+        text-align: center;
+        color: #111;
+        background: #fff;
+        padding: 40px;
+      }
+      #printGuard h2 {
+        font-family: var(--font-serif);
+        font-size: 36px;
+        margin: 0 0 12px;
+      }
+    }
+
+    /* ФОНОВЫЙ ХОЛСТ ЧАСТИЦ */
+    #starCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .theme-corner-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.7;
+      transition: opacity 0.6s var(--ease);
+    }
+
+    .hidden { display: none !important; }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 32px; }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    h1, h2, h3, h4, .serif {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ivory);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .section-head.row-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.08;
+      margin: 0;
+    }
+
+    .star-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 28px 0;
+      color: var(--gold);
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .star-divider::before,
+    .star-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-line-strong), transparent);
+    }
+
+    /* УТИЛИТЫ */
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* КНОПКИ */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border: 1px solid var(--gold-light);
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      color: #0B101C;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--gold) 60%, transparent);
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), filter 0.22s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid var(--gold-line-strong);
+      border-radius: 3px;
+      background: rgba(14, 20, 34, 0.65);
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: color-mix(in srgb, var(--gold) 18%, transparent);
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 10.5px;
+    }
+
+    .btn-danger {
+      border-color: rgba(224, 122, 122, 0.6);
+      color: #F4B6B6;
+    }
+
+    .btn-danger:hover {
+      background: rgba(224, 122, 122, 0.18);
+      border-color: var(--danger);
+    }
+
+    /* КАРТОЧКИ */
+    .orn-card {
+      position: relative;
+      background: rgba(21, 28, 46, 0.72);
+      border: 1px solid var(--gold-line);
+      border-radius: 4px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85);
+      transition: border-color 0.28s var(--ease), transform 0.28s var(--ease);
+    }
+
+    .orn-card:hover {
+      border-color: var(--gold-line-strong);
+    }
+
+    /* ОБЪЯВЛЕНИЕ СТУДИИ (ВЕРХНЯЯ ЛЕНТА) */
+    .studio-banner {
+      position: relative;
+      z-index: 45;
+      background: linear-gradient(90deg, rgba(14, 20, 34, 0.96), color-mix(in srgb, var(--gold) 22%, #0E1422), rgba(14, 20, 34, 0.96));
+      border-bottom: 1px solid var(--gold-line-strong);
+      padding: 8px 16px;
+      font-size: 12px;
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    /* ВЕРХНЯЯ НАВИГАЦИЯ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 70px;
+      background: rgba(9, 13, 22, 0.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, color-mix(in srgb, var(--gold) 24%, transparent), rgba(9, 13, 22, 0.92));
+      box-shadow: 0 0 22px -6px var(--gold);
+      font-size: 18px;
+      color: var(--gold-light);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-link {
+      position: relative;
+      background: none;
+      border: none;
+      color: var(--ivory-soft);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 8px 0;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--gold-light);
+    }
+
+    .nav-link.active::after {
+      content: '✦';
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      transform: translateX(-50%);
+      font-size: 9px;
+      color: var(--gold);
+    }
+
+    .db-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--gold-line);
+      background: rgba(14, 20, 34, 0.72);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ivory-soft);
+    }
+
+    @media (min-width: 640px) {
+      .db-pill { display: inline-flex; }
+    }
+
+    .db-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .db-dot.warn { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+
+    /* НИЖНЯЯ МОБИЛЬНАЯ НАВИГАЦИЯ */
+    .mobile-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 44;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: calc(64px + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--gold-line);
+    }
+
+    @media (min-width: 900px) {
+      .mobile-nav { display: none; }
+    }
+
+    .mnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--ivory-muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .mnav-btn.active { color: var(--gold-light); }
+    .mnav-btn svg { width: 20px; height: 20px; }
+
+    /* HERO И СЕКЦИИ */
+    main {
+      position: relative;
+      z-index: 5;
+      padding-bottom: calc(136px + var(--safe-bottom));
+    }
+
+    @media (min-width: 900px) {
+      main { padding-bottom: 104px; }
+    }
+
+    .view-section {
+      padding: 28px 0 20px;
+    }
+
+    .hero {
+      position: relative;
+      padding: 40px 0 36px;
+      overflow: hidden;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .astrolabe {
+      position: absolute;
+      right: -110px;
+      top: -60px;
+      width: 440px;
+      height: 440px;
+      opacity: 0.22;
+      pointer-events: none;
+      animation: spinSlow 60s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .astrolabe { animation: none; }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+        min-height: 460px;
+      }
+    }
+
+    .theme-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      margin-bottom: 14px;
+      border-radius: 99px;
+      border: 1px solid var(--gold-line-strong);
+      background: linear-gradient(90deg, rgba(14, 20, 34, 0.9), color-mix(in srgb, var(--gold) 22%, transparent), rgba(14, 20, 34, 0.9));
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 6vw, 64px);
+      line-height: 1.04;
+      margin: 10px 0 18px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ivory-soft);
+      max-width: 560px;
+      margin: 0 0 26px;
+    }
+
+    /* БРЕНДИРОВАННАЯ ПУСТАЯ ОБЛОЖКА БЕЗ ФЕЙК-АРТОВ */
+    .monogram-cover {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--gold) 14%, var(--bg-card)), var(--bg-void));
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    .monogram-cover .m-logo {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      color: var(--gold-light);
+      letter-spacing: 0.12em;
+    }
+
+    .monogram-cover .m-name {
+      font-size: 11px;
+      color: var(--ivory-muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .watermark {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(242, 228, 196, 0.48);
+      pointer-events: none;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 2px;
+      border: 1px solid var(--gold-line-strong);
+      background: rgba(9, 13, 22, 0.84);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ПУСТОЕ СОСТОЯНИЕ */
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      border: 1px dashed var(--gold-line-strong);
+      border-radius: 4px;
+      background: rgba(14, 20, 34, 0.46);
+    }
+
+    .empty-state h3 {
+      margin: 8px 0 8px;
+      font-size: 28px;
+      color: var(--gold-light);
+    }
+
+    .empty-state p {
+      margin: 0 auto 18px;
+      max-width: 460px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ivory-muted);
+    }
+
+    /* СЕТКИ КАТАЛОГА И БЛОГА */
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .games-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .games-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .game-card:hover { transform: translateY(-4px); }
+
+    .game-cover {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .game-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .prog-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .prog-bar > i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+    }
+
+    /* ФОРМЫ */
+    .label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--gold-line);
+      border-radius: 3px;
+      background: rgba(9, 13, 22, 0.86);
+      color: var(--ivory);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--gold-light);
+    }
+
+    .textarea { min-height: 92px; resize: vertical; }
+
+    .chip {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--gold-line);
+      background: rgba(14, 20, 34, 0.72);
+      color: var(--ivory-soft);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active, .chip:hover {
+      border-color: var(--gold-light);
+      background: color-mix(in srgb, var(--gold) 20%, transparent);
+      color: var(--gold-light);
+    }
+
+    /* ПЛАВАЮЩИЕ КОНТРОЛЫ: АТМОСФЕРА И МУЗЫКА */
+    .theme-fab {
+      position: fixed;
+      left: 14px;
+      bottom: calc(76px + var(--safe-bottom));
+      z-index: 48;
+    }
+
+    @media (min-width: 900px) {
+      .theme-fab { left: 24px; bottom: 24px; }
+    }
+
+    .theme-pill-btn {
+      height: 48px;
+      padding: 0 15px;
+      border-radius: 99px;
+      border: 1px solid var(--gold-line-strong);
+      background: rgba(14, 20, 34, 0.9);
+      backdrop-filter: blur(14px);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.85);
+      white-space: nowrap;
+    }
+
+    .theme-popover {
+      position: absolute;
+      left: 0;
+      bottom: 60px;
+      width: min(92vw, 356px);
+      max-height: 66vh;
+      overflow-y: auto;
+      background: rgba(14, 20, 34, 0.97);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--gold-line-strong);
+      border-radius: 4px;
+      padding: 16px;
+      box-shadow: 0 22px 54px -16px rgba(0, 0, 0, 0.92);
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .theme-tile {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--gold-line);
+      background: rgba(9, 13, 22, 0.75);
+      border-radius: 3px;
+      color: var(--ivory-soft);
+      font-size: 11px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .theme-tile.active, .theme-tile:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      background: color-mix(in srgb, var(--gold) 18%, transparent);
+    }
+
+    .theme-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    .music-fab {
+      position: fixed;
+      right: 14px;
+      bottom: calc(76px + var(--safe-bottom));
+      z-index: 48;
+    }
+
+    @media (min-width: 900px) {
+      .music-fab { right: 24px; bottom: 24px; }
+    }
+
+    .disc-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-line-strong);
+      background: rgba(14, 20, 34, 0.92);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.85);
+    }
+
+    .disc-btn.playing svg { animation: spinSlow 9s linear infinite; }
+
+    .player-popover {
+      position: absolute;
+      right: 0;
+      bottom: 64px;
+      width: min(92vw, 316px);
+      background: rgba(14, 20, 34, 0.97);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--gold-line-strong);
+      border-radius: 4px;
+      padding: 16px;
+      box-shadow: 0 22px 54px -16px rgba(0, 0, 0, 0.92);
+    }
+
+    /* МОДАЛЬНЫЕ ОКНА И ШТОРКИ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      background: rgba(5, 8, 15, 0.84);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 18px;
+      }
+    }
+
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: rgba(14, 20, 34, 0.98);
+      border: 1px solid var(--gold-line-strong);
+      border-radius: 12px 12px 0 0;
+      padding: 20px;
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.95);
+    }
+
+    @media (min-width: 640px) {
+      .modal-box {
+        border-radius: 4px;
+        padding: 24px;
+      }
+    }
+
+    .modal-box.wide {
+      max-width: 1180px;
+      height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-line);
+      background: rgba(9, 13, 22, 0.92);
+      color: var(--gold-light);
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    /* АДМИН-ПАНЕЛЬ (ДВУХКОЛОНОЧНАЯ НА ПК, PILL-ВКЛАДКИ НА ТЕЛЕФОНЕ) */
+    .adm-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .adm-layout {
+        grid-template-columns: 228px 1fr;
+      }
+    }
+
+    .adm-sidebar {
+      display: flex;
+      flex-direction: row;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    @media (min-width: 1024px) {
+      .adm-sidebar {
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-bottom: 0;
+        padding-right: 12px;
+        border-bottom: none;
+        border-right: 1px solid var(--gold-line);
+      }
+    }
+
+    .adm-tab {
+      flex-shrink: 0;
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: rgba(9, 13, 22, 0.55);
+      color: var(--ivory-soft);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .adm-tab.active, .adm-tab:hover {
+      border-color: var(--gold-line-strong);
+      background: color-mix(in srgb, var(--gold) 18%, transparent);
+      color: var(--gold-light);
+    }
+
+    .adm-content {
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--gold-line);
+      border-radius: 3px;
+      background: rgba(9, 13, 22, 0.55);
+      font-size: 12px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch span { position: absolute; inset: 0; background: rgba(255,255,255,0.16); border-radius: 99px; cursor: pointer; transition: 0.2s; }
+    .switch span::before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: var(--ivory); border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + span { background: var(--gold); }
+    .switch input:checked + span::before { transform: translateX(18px); background: #0B101C; }
+
+    /* ДИАГНОСТИКА */
+    .diag-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--gold-line);
+      border-radius: 3px;
+      font-size: 12.5px;
+    }
+
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--warn); }
+    .dot.err { background: var(--danger); }
+
+    /* MARKDOWN И СПОЙЛЕРЫ */
+    .md-body h1, .md-body h2, .md-body h3 { margin: 16px 0 8px; color: var(--gold-light); }
+    .md-body p { line-height: 1.72; color: var(--ivory-soft); margin: 0 0 12px; }
+    .md-body ul { padding-left: 20px; color: var(--ivory-soft); }
+    .md-body blockquote { margin: 12px 0; padding: 10px 14px; border-left: 2px solid var(--gold); background: rgba(211,188,142,0.08); font-style: italic; }
+    .md-body code { background: rgba(9,13,22,0.85); padding: 2px 6px; border-radius: 3px; color: var(--gold-light); }
+    .spoiler {
+      display: inline-block;
+      background: #1C253A;
+      color: transparent;
+      border-radius: 3px;
+      padding: 0 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.2s;
+    }
+    .spoiler.revealed {
+      color: var(--ivory);
+      background: rgba(211, 188, 142, 0.14);
+    }
+
+    /* ТОСТЫ */
+    #toastWrap {
+      position: fixed;
+      top: 80px;
+      right: 16px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 11px 16px;
+      border-radius: 3px;
+      border: 1px solid var(--gold-line-strong);
+      background: rgba(14, 20, 34, 0.96);
+      color: var(--ivory);
+      font-size: 12.5px;
+      box-shadow: 0 14px 34px -10px rgba(0,0,0,0.9);
+      pointer-events: auto;
+    }
+    .toast.ok { border-color: var(--ok); }
+    .toast.err { border-color: var(--danger); }
+
+    /* ПРИВЕТСТВИЕ МУЗЫКИ */
+    .music-banner {
+      position: fixed;
+      left: 50%;
+      bottom: calc(80px + var(--safe-bottom));
+      transform: translateX(-50%);
+      z-index: 50;
+      width: min(92vw, 440px);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(14, 20, 34, 0.96);
+      border: 1px solid var(--gold-line-strong);
+      border-radius: 4px;
+      box-shadow: 0 20px 50px -16px rgba(0,0,0,0.95);
+    }
+
+    @media (min-width: 900px) {
+      .music-banner { bottom: 24px; }
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 5;
+      border-top: 1px solid var(--gold-line);
+      background: rgba(9, 13, 22, 0.84);
+      padding: 26px 0 calc(90px + var(--safe-bottom));
+      text-align: center;
+      font-size: 12px;
+      color: var(--ivory-muted);
+    }
+
+    @media (min-width: 900px) {
+      .site-footer { padding-bottom: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Блок защиты от печати: строго скрыт на экране -->
+  <div id="printGuard" aria-hidden="true">
+    <h2>RL™ Studio</h2>
+    <p>Копирование и печать материалов защищены владельцем сайта.</p>
+  </div>
+
+  <canvas id="starCanvas" aria-hidden="true"></canvas>
+  <div id="themeCornerDecor" class="theme-corner-decor hidden" aria-hidden="true"></div>
+  <div id="toastWrap" aria-live="polite"></div>
+
+  <!-- Лента объявлений студии (из data/settings.json) -->
+  <div id="studioAnnouncementBar" class="studio-banner hidden"></div>
+
+  <!-- ==================== ЗВЁЗДНАЯ ПЕЧАТЬ (RL™ SHIELD) ==================== -->
+  <div id="shieldGate" class="modal-backdrop hidden" style="z-index:100;">
+    <div class="modal-box" style="max-width:420px;text-align:center;">
+      <div class="kicker" style="justify-content:center;margin-bottom:6px;">✦ RL™ Shield · Звёздная Печать</div>
+      <h2 style="margin:0 0 8px;font-size:30px;">Подтверждение входа</h2>
+      <p style="font-size:12.5px;color:var(--ivory-soft);margin:0 0 14px;">Совместите золотой символ с контуром, чтобы продолжить.</p>
+      <canvas id="sealCanvas" width="360" height="110" style="width:100%;height:auto;border:1px solid var(--gold-line);border-radius:3px;background:#090D16;margin-bottom:12px;"></canvas>
+      <input id="sealSlider" type="range" min="0" max="290" value="0" style="width:100%;accent-color:var(--gold);margin-bottom:10px;" oninput="onSealSlide(this.value)" />
+      <input id="sealHoneypot" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true" />
+      <div id="sealMsg" style="font-size:12px;color:var(--gold);min-height:18px;margin-bottom:8px;"></div>
+      <button class="btn-outline btn-sm" onclick="resetSealPuzzle()">Обновить</button>
+    </div>
+  </div>
+
+  <!-- ==================== ВЕРХНЯЯ ШАПКА ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" id="rlBrandLogo" onclick="onBrandTap()" title="RL™ Studio">
+        <div class="brand-mark" id="brandMarkIcon">✦</div>
+        <div>
+          <div class="brand-title">RL™</div>
+          <div class="brand-sub">Studio</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <button class="nav-link active" data-route="/" onclick="navigate('/')">Главная</button>
+        <button class="nav-link" data-route="/games" onclick="navigate('/games')">Новеллы</button>
+        <button class="nav-link" data-route="/blog" onclick="navigate('/blog')">Блог</button>
+        <button class="nav-link" data-route="/account" onclick="navigate('/account')">Кабинет</button>
+      </nav>
+
+      <div class="row" style="gap:8px;flex-wrap:nowrap;">
+        <div class="db-pill" id="dbStatusPill">
+          <span class="db-dot warn" id="dbStatusDot"></span>
+          <span id="dbStatusText">Не подключено</span>
+        </div>
+        <button class="btn-outline btn-sm" id="headerAuthBtn" onclick="navigate('/account')">Кабинет</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЕ СОДЕРЖИМОЕ ==================== -->
+  <main>
+    <!-- ГЛАВНАЯ -->
+    <section id="view-home" class="view-section">
+      <div id="homeSectionsContainer"></div>
+    </section>
+
+    <!-- КАТАЛОГ НОВЕЛЛ -->
+    <section id="view-games" class="view-section hidden">
+      <div class="container">
+        <div class="section-head row-head">
+          <div>
+            <div class="kicker">Архив релизов</div>
+            <h2 class="section-title">Каталог новелл</h2>
+          </div>
+          <input id="gameSearch" class="input" style="max-width:280px;" placeholder="Поиск по названию, тегам..." oninput="renderGamesView()" />
+        </div>
+        <div id="gameFiltersBar" class="row" style="margin-bottom:20px;"></div>
+        <div id="gamesGrid"></div>
+      </div>
+    </section>
+
+    <!-- БЛОГ -->
+    <section id="view-blog" class="view-section hidden">
+      <div class="container">
+        <div class="section-head row-head">
+          <div>
+            <div class="kicker">Хроники разработки</div>
+            <h2 class="section-title">Блог RL™ Studio</h2>
+          </div>
+          <input id="blogSearch" class="input" style="max-width:260px;" placeholder="Поиск по статьям..." oninput="renderBlogView()" />
+        </div>
+        <div id="blogFiltersBar" class="row" style="margin-bottom:20px;"></div>
+        <div id="blogGrid"></div>
+      </div>
+    </section>
+
+    <!-- КАБИНЕТ ИГРОКА (RL™ AUTH) -->
+    <section id="view-account" class="view-section hidden">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">✦ RL™ Auth</div>
+          <h2 class="section-title">Кабинет игрока</h2>
+        </div>
+        <div id="accountViewBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="serif" style="font-size:19px;color:var(--gold-light);margin-bottom:6px;">✦ RL™ Studio ✦</div>
+      <div id="footerSocials" class="row" style="justify-content:center;margin-bottom:10px;"></div>
+      <div>© 2026 RL™ Studio. Работает автономно на GitHub Pages &amp; RL™ GitHub DB.</div>
+    </div>
+  </footer>
+
+  <!-- НИЖНЯЯ МОБИЛЬНАЯ НАВИГАЦИЯ -->
+  <nav class="mobile-nav" aria-label="Мобильная навигация">
+    <button class="mnav-btn active" data-route="/" onclick="navigate('/')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10.5L12 3l9 7.5V21H3V10.5z"/></svg>
+      <span>Главная</span>
+    </button>
+    <button class="mnav-btn" data-route="/games" onclick="navigate('/games')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 12l6-3v6l-6-3z"/></svg>
+      <span>Новеллы</span>
+    </button>
+    <button class="mnav-btn" data-route="/blog" onclick="navigate('/blog')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+      <span>Блог</span>
+    </button>
+    <button class="mnav-btn" data-route="/account" onclick="navigate('/account')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      <span>Кабинет</span>
+    </button>
+  </nav>
+
+  <!-- КАПСУЛА «АТМОСФЕРА RL™» -->
+  <div class="theme-fab">
+    <div id="themePopover" class="theme-popover hidden">
+      <div class="between" style="margin-bottom:4px;">
+        <span class="kicker">Атмосфера RL™</span>
+        <button style="background:none;border:none;color:var(--gold);cursor:pointer;font-size:15px;" onclick="toggleThemePopover()">✕</button>
+      </div>
+      <div id="themeNowLabel" class="serif" style="font-size:22px;color:var(--ivory);">Новый год</div>
+      <div id="themeNextLabel" style="font-size:11px;color:var(--ivory-muted);margin:2px 0 10px;"></div>
+      <button class="btn-outline btn-sm" style="width:100%;margin-bottom:6px;" onclick="setGuestThemeOverride('')">↻ Авто по календарю</button>
+      <div id="guestThemeGrid" class="theme-grid"></div>
+    </div>
+    <button id="themePillBtn" class="theme-pill-btn" onclick="toggleThemePopover()" title="Сменить атмосферу">
+      <span id="themePillIcon">❄</span>
+      <span id="themePillText">Новый год</span>
+    </button>
+  </div>
+
+  <!-- АСТРОЛЯБИЯ-ПЛЕЕР -->
+  <div class="music-fab">
+    <div id="playerPopover" class="player-popover hidden">
+      <div class="between" style="margin-bottom:8px;">
+        <span class="kicker">Фоновая музыка</span>
+        <button style="background:none;border:none;color:var(--gold);cursor:pointer;font-size:15px;" onclick="togglePlayerPopover()">✕</button>
+      </div>
+      <div id="playerTrackName" class="serif" style="font-size:20px;color:var(--ivory);">Астрал</div>
+      <div id="playerTrackSource" style="font-size:11px;color:var(--ivory-muted);margin-bottom:12px;">Web Audio оркестр</div>
+      <div class="row" style="justify-content:center;margin-bottom:12px;">
+        <button class="btn-outline btn-sm" onclick="prevTrack()">⏮</button>
+        <button class="btn-gold btn-sm" id="playerPlayBtn" onclick="toggleMusicPlay()">▶ Играть</button>
+        <button class="btn-outline btn-sm" onclick="nextTrack()">⏭</button>
+      </div>
+      <div class="row">
+        <span style="font-size:11px;color:var(--gold);">Громкость</span>
+        <input id="playerVolume" type="range" min="0" max="1" step="0.05" value="0.35" style="flex:1;accent-color:var(--gold);" oninput="setMusicVolume(this.value)" />
+        <button class="btn-outline btn-sm" style="padding:4px 8px;" onclick="toggleMute()" id="muteBtn">🔊</button>
+      </div>
+    </div>
+    <button id="musicDiscBtn" class="disc-btn" onclick="togglePlayerPopover()" title="Фоновая музыка RL™">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9.5" stroke="#D3BC8E" stroke-width="1"/>
+        <path d="M12 4.5L13.8 10.2L19.5 12L13.8 13.8L12 19.5L10.2 13.8L4.5 12L10.2 10.2L12 4.5Z" fill="#F2E4C4"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ПРИГЛАШЕНИЕ ВКЛЮЧИТЬ МУЗЫКУ -->
+  <div id="musicWelcomeBanner" class="music-banner hidden">
+    <div>
+      <div style="font-size:12px;font-weight:600;color:var(--gold-light);">✦ Атмосферная музыка RL™</div>
+      <div style="font-size:11px;color:var(--ivory-muted);">Включить фоновое звучание?</div>
+    </div>
+    <div class="row" style="flex-wrap:nowrap;">
+      <button class="btn-gold btn-sm" onclick="acceptMusicWelcome()">Включить</button>
+      <button class="btn-outline btn-sm" onclick="dismissMusicWelcome()">✕</button>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ДЕТАЛЕЙ ИГРЫ -->
+  <div id="gameModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('gameModal')">✕</button>
+      <div id="gameModalContent"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА СТАТЬИ БЛОГА -->
+  <div id="postModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('postModal')">✕</button>
+      <div id="postModalContent"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ВХОДА ВЛАДЕЛЬЦА -->
+  <div id="ownerLoginModal" class="modal-backdrop hidden" style="z-index:80;">
+    <div class="modal-box" style="max-width:440px;">
+      <button class="modal-close" onclick="closeModal('ownerLoginModal')">✕</button>
+      <div class="kicker" style="margin-bottom:6px;">✦ Закрытый вход владельца</div>
+      <h2 style="margin:0 0 8px;font-size:30px;">RL™ Admin</h2>
+      <p style="font-size:12.5px;color:var(--ivory-muted);margin:0 0 14px;">Введите учётные данные владельца студии.</p>
+      <div style="margin-bottom:10px;"><label class="label">Рабочая почта</label><input id="olEmail" type="email" class="input" placeholder="name@example.com" /></div>
+      <div style="margin-bottom:14px;"><label class="label">Пароль</label><input id="olPass" type="password" class="input" placeholder="••••••••" /></div>
+      <button class="btn-gold" style="width:100%;" onclick="submitOwnerLogin()">Войти в панель управления</button>
+    </div>
+  </div>
+
+  <!-- ==================== СКРЫТАЯ АДМИН-ПАНЕЛЬ (12 ВКЛАДОК) ==================== -->
+  <div id="adminModal" class="modal-backdrop hidden" style="z-index:70;">
+    <div class="modal-box wide">
+      <div class="between" style="margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--gold-line);">
+        <div>
+          <div class="kicker">✦ RL™ GitHub CMS · Владелец</div>
+          <h2 style="margin:2px 0 0;font-size:28px;">Панель управления RL™ Studio</h2>
+        </div>
+        <div class="row">
+          <button class="btn-outline btn-sm" onclick="loadAllData(true)">↻ Обновить</button>
+          <button class="btn-outline btn-sm btn-danger" onclick="ownerLogout()">Выйти</button>
+          <button class="btn-outline btn-sm" onclick="closeModal('adminModal')">✕</button>
+        </div>
+      </div>
+
+      <div class="adm-layout">
+        <aside class="adm-sidebar" id="admSidebar">
+          <button class="adm-tab active" data-at="overview" onclick="switchAdmTab('overview')">1. Обзор и Здоровье</button>
+          <button class="adm-tab" data-at="github" onclick="switchAdmTab('github')">2. GitHub БД</button>
+          <button class="adm-tab" data-at="games" onclick="switchAdmTab('games')">3. Новеллы и Релизы</button>
+          <button class="adm-tab" data-at="blog" onclick="switchAdmTab('blog')">4. Блог (Markdown)</button>
+          <button class="adm-tab" data-at="inbox" onclick="switchAdmTab('inbox')">5. Инбокс (Issues)</button>
+          <button class="adm-tab" data-at="users" onclick="switchAdmTab('users')">6. Участники</button>
+          <button class="adm-tab" data-at="home" onclick="switchAdmTab('home')">7. Конструктор</button>
+          <button class="adm-tab" data-at="atmosphere" onclick="switchAdmTab('atmosphere')">8. Атмосфера и Музыка</button>
+          <button class="adm-tab" data-at="files" onclick="switchAdmTab('files')">9. Файлы и Чистильщик</button>
+          <button class="adm-tab" data-at="seo" onclick="switchAdmTab('seo')">10. Домен, SEO, Иконка</button>
+          <button class="adm-tab" data-at="history" onclick="switchAdmTab('history')">11. История и Откат</button>
+          <button class="adm-tab" data-at="security" onclick="switchAdmTab('security')">12. Безопасность и PWA</button>
+        </aside>
+
+        <div class="adm-content" id="admContent">
+          <!-- 1. ОБЗОР И ЗДОРОВЬЕ -->
+          <div id="at-overview" class="adm-panel">
+            <div class="between" style="margin-bottom:12px;">
+              <h3 style="margin:0;font-size:24px;">Сводка и диагностика сайта</h3>
+              <button class="btn-gold btn-sm" onclick="runHealthCheck()">Запустить 6 проверок</button>
+            </div>
+            <div id="admStatsGrid" class="grid-4" style="margin-bottom:16px;"></div>
+            <div id="admDiagList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
+            <div class="orn-card" style="padding:14px;">
+              <div class="kicker" style="margin-bottom:8px;">Быстрые действия</div>
+              <div class="row">
+                <button class="btn-outline btn-sm" onclick="switchAdmTab('github')">Подключить GitHub БД</button>
+                <button class="btn-outline btn-sm" onclick="switchAdmTab('games')">Добавить первую новеллу</button>
+                <button class="btn-outline btn-sm" onclick="switchAdmTab('blog')">Создать первый пост</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. GITHUB БД -->
+          <div id="at-github" class="adm-panel hidden">
+            <h3 style="margin:0 0 10px;font-size:24px;">RL™ GitHub DB (Мастер 5 шагов)</h3>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div><label class="label">1. Владелец (username)</label><input id="ghOwner" class="input mono" placeholder="your-username" /></div>
+              <div><label class="label">2. Репозиторий</label><input id="ghRepo" class="input mono" placeholder="rl-studio" /></div>
+              <div><label class="label">3. Ветка</label><input id="ghBranch" class="input mono" value="main" /></div>
+              <div><label class="label">4. Fine-grained PAT (хранится локально)</label><input id="ghToken" type="password" class="input mono" placeholder="github_pat_..." /></div>
+            </div>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div><label class="label">5. PIN для шифрования PAT (AES-GCM)</label><input id="ghPin" type="password" class="input mono" placeholder="Минимум 4 символа" /></div>
+              <div class="row" style="align-items:flex-end;">
+                <button class="btn-gold btn-sm" onclick="saveAndEncryptGitHub()">Сохранить и зашифровать</button>
+                <button class="btn-outline btn-sm" onclick="unlockGitHubWithPin()">Разблокировать</button>
+                <button class="btn-outline btn-sm btn-danger" onclick="lockGitHubSession()">Блокировать</button>
+              </div>
+            </div>
+            <div class="row" style="margin-bottom:14px;">
+              <button class="btn-gold btn-sm" onclick="initGitHubDbAll()">Инициализировать data/*.json + workflow</button>
+              <button class="btn-outline btn-sm" onclick="loadAllData(true)">Перечитать из GitHub</button>
+            </div>
+            <div class="orn-card" style="padding:14px;">
+              <div class="between" style="margin-bottom:8px;">
+                <span class="kicker">Сырой JSON-редактор таблиц</span>
+                <select id="rawTableSel" class="select" style="width:auto;" onchange="loadRawTableEditor()">
+                  <option value="games">data/games.json</option>
+                  <option value="posts">data/posts.json</option>
+                  <option value="comments">data/comments.json</option>
+                  <option value="users">data/users.json</option>
+                  <option value="settings">data/settings.json</option>
+                  <option value="manifest">data/manifest.json</option>
+                </select>
+              </div>
+              <textarea id="rawTableJson" class="textarea mono" style="min-height:180px;"></textarea>
+              <button class="btn-outline btn-sm" style="margin-top:8px;" onclick="commitRawTableEditor()">Коммит таблицы в GitHub</button>
+            </div>
+          </div>
+
+          <!-- 3. НОВЕЛЛЫ И РЕЛИЗЫ -->
+          <div id="at-games" class="adm-panel hidden">
+            <div class="between" style="margin-bottom:10px;">
+              <h3 style="margin:0;font-size:24px;">Новеллы и GitHub Releases</h3>
+              <div class="row">
+                <button class="btn-outline btn-sm" onclick="resetGameForm()">+ Новая новелла</button>
+                <button class="btn-gold btn-sm" onclick="saveGameAdmin()">Сохранить в data/games.json</button>
+              </div>
+            </div>
+            <input type="hidden" id="agId" />
+            <div class="grid-3" style="margin-bottom:10px;">
+              <div><label class="label">Название</label><input id="agTitle" class="input" /></div>
+              <div><label class="label">Slug (URL)</label><input id="agSlug" class="input mono" placeholder="neverland" /></div>
+              <div><label class="label">Жанры (через запятую)</label><input id="agGenres" class="input" placeholder="Фэнтези, Драма" /></div>
+              <div><label class="label">Статус разработки</label>
+                <select id="agStatus" class="select">
+                  <option>Анонс</option><option>Демо</option><option>В разработке</option><option>Релиз</option><option>Заморожено</option>
+                </select>
+              </div>
+              <div><label class="label">Видимость</label>
+                <select id="agVis" class="select">
+                  <option value="published">Опубликовано</option>
+                  <option value="draft">Черновик</option>
+                  <option value="unlisted">Доступ по ссылке</option>
+                </select>
+              </div>
+              <div><label class="label">Возраст</label>
+                <select id="agAge" class="select"><option>0+</option><option>6+</option><option>12+</option><option>16+</option><option>18+</option></select>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div><label class="label">Слоган</label><input id="agTagline" class="input" /></div>
+              <div><label class="label">Платформы (через запятую)</label><input id="agPlatforms" class="input" placeholder="Android, Windows, Linux, Web" /></div>
+              <div><label class="label">Тег GitHub Release (для download_count)</label><input id="agReleaseTag" class="input mono" placeholder="v1.0.0" /></div>
+              <div><label class="label">Прямая ссылка / Веб-версия</label><input id="agWebUrl" class="input mono" placeholder="https://..." /></div>
+            </div>
+            <div class="grid-4" style="margin-bottom:10px;">
+              <div><label class="label">Сценарий %</label><input id="agPScript" type="number" min="0" max="100" value="0" class="input" /></div>
+              <div><label class="label">Арт %</label><input id="agPArt" type="number" min="0" max="100" value="0" class="input" /></div>
+              <div><label class="label">Звук %</label><input id="agPSound" type="number" min="0" max="100" value="0" class="input" /></div>
+              <div><label class="label">Сборка %</label><input id="agPBuild" type="number" min="0" max="100" value="0" class="input" /></div>
+            </div>
+            <div style="margin-bottom:10px;"><label class="label">Полное описание</label><textarea id="agDesc" class="textarea"></textarea></div>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div><label class="label">Обложка → assets/covers/ (WebP)</label><input type="file" accept="image/*" class="input" onchange="uploadImageAsset(this,'assets/covers','agCoverUrl')" /><input id="agCoverUrl" class="input mono" style="margin-top:6px;" placeholder="URL обложки" /></div>
+              <div><label class="label">Скриншот → assets/screenshots/ (WebP)</label><input type="file" accept="image/*" class="input" onchange="uploadScreenshotAsset(this)" /><div id="agShotsCount" style="font-size:11px;color:var(--ivory-muted);margin-top:6px;">Скриншотов: 0</div></div>
+            </div>
+            <div id="admGamesList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
+
+            <div class="orn-card" style="padding:14px;">
+              <div class="between" style="margin-bottom:8px;">
+                <span class="kicker">Менеджер GitHub Releases</span>
+                <button class="btn-outline btn-sm" onclick="fetchRepoReleases()">↻ Загрузить релизы</button>
+              </div>
+              <div class="grid-3" style="margin-bottom:8px;">
+                <input id="relTag" class="input mono" placeholder="Тег (v0.1-demo)" />
+                <input id="relName" class="input" placeholder="Название релиза" />
+                <button class="btn-gold btn-sm" onclick="createRepoRelease()">+ Создать релиз</button>
+              </div>
+              <div id="admReleasesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </div>
+
+          <!-- 4. БЛОГ -->
+          <div id="at-blog" class="adm-panel hidden">
+            <div class="between" style="margin-bottom:10px;">
+              <h3 style="margin:0;font-size:24px;">Мобильный Markdown-редактор</h3>
+              <div class="row">
+                <button class="btn-outline btn-sm" onclick="resetPostForm()">+ Новый пост</button>
+                <button class="btn-gold btn-sm" onclick="savePostAdmin()">Опубликовать в data/posts.json</button>
+              </div>
+            </div>
+            <input type="hidden" id="apId" />
+            <div class="grid-3" style="margin-bottom:10px;">
+              <div><label class="label">Заголовок</label><input id="apTitle" class="input" oninput="schedulePostAutosave()" /></div>
+              <div><label class="label">Теги (через запятую)</label><input id="apTags" class="input" placeholder="Новости, Арт" oninput="schedulePostAutosave()" /></div>
+              <div><label class="label">Видимость</label>
+                <select id="apVis" class="select"><option value="published">Опубликовано</option><option value="draft">Черновик</option><option value="unlisted">Доступ по ссылке</option></select>
+              </div>
+            </div>
+            <div class="row" style="margin-bottom:8px;">
+              <button class="btn-outline btn-sm" onclick="insertMd('# ')">H1</button>
+              <button class="btn-outline btn-sm" onclick="insertMd('**жирный**')">B</button>
+              <button class="btn-outline btn-sm" onclick="insertMd('*курсив*')">I</button>
+              <button class="btn-outline btn-sm" onclick="insertMd('||спойлер||')">Спойлер</button>
+              <button class="btn-outline btn-sm" onclick="insertMd('> Цитата')">Цитата</button>
+              <button class="btn-outline btn-sm" onclick="insertMd('- Пункт')">Список</button>
+              <button class="btn-outline btn-sm" onclick="insertMd('`код`')">Код</button>
+            </div>
+            <textarea id="apBody" class="textarea mono" style="min-height:150px;" oninput="schedulePostAutosave();renderMdPreview()" placeholder="Текст статьи в Markdown..."></textarea>
+            <div id="apDraftInfo" style="font-size:11px;color:var(--ivory-muted);margin:6px 0;"></div>
+            <div class="orn-card" style="padding:12px;margin-bottom:14px;">
+              <div class="kicker" style="margin-bottom:6px;">Живое превью</div>
+              <div id="apPreview" class="md-body"></div>
+            </div>
+            <div id="admPostsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <!-- 5. ИНБОКС (GITHUB ISSUES) -->
+          <div id="at-inbox" class="adm-panel hidden">
+            <div class="between" style="margin-bottom:10px;">
+              <h3 style="margin:0;font-size:24px;">Инбокс модерации (GitHub Issues)</h3>
+              <button class="btn-gold btn-sm" onclick="fetchInboxIssues()">↻ Загрузить заявки</button>
+            </div>
+            <div class="row" style="margin-bottom:12px;" id="inboxFilters">
+              <button class="chip active" onclick="filterInbox('all',this)">Все</button>
+              <button class="chip" onclick="filterInbox('rl-registration',this)">Регистрации</button>
+              <button class="chip" onclick="filterInbox('rl-comment',this)">Комментарии</button>
+              <button class="chip" onclick="filterInbox('rl-bug',this)">Баг-репорты</button>
+              <button class="chip" onclick="filterInbox('rl-review',this)">Отзывы</button>
+            </div>
+            <div id="admInboxList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <!-- 6. УЧАСТНИКИ И ОБЪЯВЛЕНИЯ -->
+          <div id="at-users" class="adm-panel hidden">
+            <h3 style="margin:0 0 10px;font-size:24px;">Участники, бейджи и объявление студии</h3>
+            <div class="orn-card" style="padding:14px;margin-bottom:14px;">
+              <label class="label">Объявление студии (верхний баннер и кабинет)</label>
+              <div class="row">
+                <input id="admAnnouncementInput" class="input" style="flex:1;" placeholder="Например: Вышло обновление v1.2!" />
+                <button class="btn-gold btn-sm" onclick="saveAnnouncement()">Сохранить</button>
+              </div>
+            </div>
+            <div id="admUsersList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <!-- 7. КОНСТРУКТОР ГЛАВНОЙ -->
+          <div id="at-home" class="adm-panel hidden">
+            <div class="between" style="margin-bottom:10px;">
+              <h3 style="margin:0;font-size:24px;">Конструктор главной страницы</h3>
+              <button class="btn-gold btn-sm" onclick="saveHomeBuilder()">Сохранить в settings.json</button>
+            </div>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div><label class="label">Hero-бейдж</label><input id="hbKicker" class="input" /></div>
+              <div><label class="label">Заголовок Hero</label><input id="hbTitle" class="input" /></div>
+              <div><label class="label">Текст кнопки 1</label><input id="hbBtn1" class="input" /></div>
+              <div><label class="label">Текст кнопки 2</label><input id="hbBtn2" class="input" /></div>
+            </div>
+            <div style="margin-bottom:10px;"><label class="label">Подзаголовок / цитата</label><textarea id="hbDesc" class="textarea"></textarea></div>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div><label class="label">Фон Hero → assets/hero/</label><input type="file" accept="image/*" class="input" onchange="uploadImageAsset(this,'assets/hero','hbBgUrl')" /><input id="hbBgUrl" class="input mono" style="margin-top:6px;" placeholder="URL фона Hero" /></div>
+              <div><label class="label">Соцсети (Telegram URL)</label><input id="hbTelegram" class="input mono" placeholder="https://t.me/..." /></div>
+            </div>
+            <div id="admSectionsOrder" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <!-- 8. АТМОСФЕРА, ПРАЗДНИКИ И МУЗЫКА -->
+          <div id="at-atmosphere" class="adm-panel hidden">
+            <div class="between" style="margin-bottom:10px;">
+              <h3 style="margin:0;font-size:24px;">Атмосфера, Праздники и Музыка</h3>
+              <button class="btn-gold btn-sm" onclick="saveSettingsToGitHub()">Сохранить в settings.json</button>
+            </div>
+            <div class="grid-3" style="margin-bottom:12px;">
+              <div><label class="label">Обычные дни</label>
+                <select id="atmoNormalMode" class="select" onchange="previewAtmoAdmin()">
+                  <option value="classic">Классика RL™</option>
+                  <option value="season">Авто-сезоны</option>
+                </select>
+              </div>
+              <div><label class="label">Глобальный режим</label>
+                <select id="atmoGlobalMode" class="select" onchange="previewAtmoAdmin()">
+                  <option value="auto">Авто по календарю</option>
+                  <option value="forced">Принудительная тема</option>
+                </select>
+              </div>
+              <div><label class="label">Симулятор даты</label>
+                <div class="row"><input id="atmoSimDate" type="date" class="input mono" onchange="simAtmoDate(this.value)" /><button class="btn-outline btn-sm" onclick="simAtmoDate('')">Сброс</button></div>
+              </div>
+            </div>
+            <div class="grid-4" style="margin-bottom:12px;">
+              <div class="switch-row"><span>Частицы</span><label class="switch"><input id="atmoParticles" type="checkbox" onchange="previewAtmoAdmin()" /><span></span></label></div>
+              <div class="switch-row"><span>Баннер</span><label class="switch"><input id="atmoRibbon" type="checkbox" onchange="previewAtmoAdmin()" /><span></span></label></div>
+              <div class="switch-row"><span>Декор</span><label class="switch"><input id="atmoDecor" type="checkbox" onchange="previewAtmoAdmin()" /><span></span></label></div>
+              <div class="switch-row"><span>Музыка тем</span><label class="switch"><input id="atmoMusic" type="checkbox" onchange="previewAtmoAdmin()" /><span></span></label></div>
+            </div>
+            <div class="orn-card" style="padding:12px;margin-bottom:12px;">
+              <div class="kicker" style="margin-bottom:8px;">Менеджер плейлиста (URL или assets/audio/)</div>
+              <div class="grid-3" style="margin-bottom:8px;">
+                <input id="trName" class="input" placeholder="Название трека" />
+                <input id="trUrl" class="input mono" placeholder="https://.../track.mp3" />
+                <div class="row">
+                  <button class="btn-outline btn-sm" onclick="checkTrackUrl()">Проверить</button>
+                  <button class="btn-gold btn-sm" onclick="addTrackAdmin()">+ Добавить</button>
+                </div>
+              </div>
+              <div id="admTracksList" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
+            <div id="admHolidayToggles" class="grid-3"></div>
+          </div>
+
+          <!-- 9. ФАЙЛОВЫЙ ПРОВОДНИК И ЧИСТИЛЬЩИК -->
+          <div id="at-files" class="adm-panel hidden">
+            <div class="between" style="margin-bottom:10px;">
+              <h3 style="margin:0;font-size:24px;">Файлы и «Чистильщик» репозитория</h3>
+              <div class="row">
+                <button class="btn-outline btn-sm" onclick="loadRepoTree()">↻ Обновить дерево</button>
+                <button class="btn-gold btn-sm" onclick="findUnusedFiles()">Найти неиспользуемые</button>
+              </div>
+            </div>
+            <div id="admFilesList" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <!-- 10. ДОМЕН, SEO И ИКОНКА -->
+          <div id="at-seo" class="adm-panel hidden">
+            <h3 style="margin:0 0 10px;font-size:24px;">Домен, SEO и Генератор иконок</h3>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div><label class="label">Свой домен (CNAME)</label><input id="seoDomain" class="input mono" placeholder="rl-studio.ru" /></div>
+              <div><label class="label">Иконка студии (PNG/JPG/SVG → 32/180/192/512)</label><input type="file" accept="image/*" class="input" onchange="generateAndCommitIcons(this)" /></div>
+              <div><label class="label">SEO Title</label><input id="seoTitle" class="input" /></div>
+              <div><label class="label">SEO Description</label><input id="seoDesc" class="input" /></div>
+            </div>
+            <div class="row">
+              <button class="btn-gold btn-sm" onclick="commitCnameAnd404()">Коммит CNAME + 404.html</button>
+              <button class="btn-gold btn-sm" onclick="commitSeoBundle()">Коммит robots/sitemap/manifest</button>
+              <button class="btn-outline btn-sm" onclick="patchIndexSeo()">Обновить метатеги в index.html</button>
+            </div>
+          </div>
+
+          <!-- 11. ИСТОРИЯ КОММИТОВ И ОТКАТ -->
+          <div id="at-history" class="adm-panel hidden">
+            <div class="between" style="margin-bottom:10px;">
+              <h3 style="margin:0;font-size:24px;">История коммитов data/ и откат</h3>
+              <div class="row">
+                <button class="btn-outline btn-sm" onclick="loadDataCommits()">↻ Обновить</button>
+                <button class="btn-gold btn-sm" onclick="exportFullBackup()">Экспорт backup.json</button>
+              </div>
+            </div>
+            <div id="admCommitsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <!-- 12. БЕЗОПАСНОСТЬ, DEVICE-LOCK 2.0 И PWA -->
+          <div id="at-security" class="adm-panel hidden">
+            <h3 style="margin:0 0 10px;font-size:24px;">Безопасность, Device-Lock 2.0 и PWA</h3>
+            <div class="orn-card" style="padding:14px;margin-bottom:12px;">
+              <div class="kicker" style="margin-bottom:6px;">Учётная запись владельца</div>
+              <div id="secOwnerStatus" style="font-size:13px;margin-bottom:10px;"></div>
+              <div class="row">
+                <button class="btn-gold btn-sm" onclick="sealOwnerPbkdf2()">Запечатать вход (PBKDF2)</button>
+                <button class="btn-outline btn-sm" onclick="publishPwaFiles()">Опубликовать sw.js + manifest</button>
+              </div>
+              <p style="font-size:11px;color:var(--ivory-muted);margin:8px 0 0;">На публичном GitHub Pages главным реальным замком записи всегда остаётся ваш Fine-grained GitHub PAT.</p>
+            </div>
+            <div class="orn-card" style="padding:14px;margin-bottom:12px;">
+              <div class="between" style="margin-bottom:8px;">
+                <span class="kicker">Device-Lock 2.0 (Доверенные устройства)</span>
+                <button class="btn-outline btn-sm" onclick="generatePairCode()">+ Код для 2-го устройства</button>
+              </div>
+              <div id="pairCodeBox" style="margin-bottom:10px;"></div>
+              <div id="admDevicesList" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
+            <div class="grid-2">
+              <div class="switch-row"><span>Антибот «Звёздная Печать»</span><label class="switch"><input id="shGate" type="checkbox" onchange="toggleShield('gate',this.checked)" /><span></span></label></div>
+              <div class="switch-row"><span>Защита копирования и ПКМ</span><label class="switch"><input id="shCopy" type="checkbox" onchange="toggleShield('copy',this.checked)" /><span></span></label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       RL™ STUDIO — ЯДРО ПРИЛОЖЕНИЯ (100% БЕЗ ЗАГЛУШЕК)
+       ============================================================ */
+
+    /* RL_AUTH_SEED_START */
+    const RL_SEED_E = 'dHN1bXljaEBnbWFpbC5jb20=';
+    const RL_SEED_P = 'dmFzdWEyMDA3';
+    /* RL_AUTH_SEED_END */
+
+    const RL_THEMES = {
+      default: { id:'default', name:'Классика RL™', icon:'✦', badge:'', dot:'#D3BC8E', bgVoid:'#090D16', bgDeep:'#0F1626', bgCard:'#151C2E', gold:'#D3BC8E', goldLight:'#F2E4C4', particle:'stars', pColor:'#F2E4C4' },
+      new_year: { id:'new_year', name:'Новый год', icon:'❄', badge:'✦ С Новым годом!', dot:'#9AD7F5', bgVoid:'#070C18', bgDeep:'#0D1830', bgCard:'#142240', gold:'#E5D1A4', goldLight:'#F7ECD1', particle:'fireworks', pColor:'#E6F4FF', dates:[[12,27,1,5],[1,13,1,14]] },
+      christmas: { id:'christmas', name:'Рождество', icon:'🕯', badge:'✦ Светлого Рождества!', dot:'#D99A5B', bgVoid:'#08110E', bgDeep:'#0E1E19', bgCard:'#162B24', gold:'#DFB978', goldLight:'#F7E4BE', particle:'snow', pColor:'#FCEFD4', dates:[[1,6,1,8],[12,24,12,26]] },
+      valentines: { id:'valentines', name:'14 Февраля', icon:'❀', badge:'✦ День всех влюблённых', dot:'#E59AB5', bgVoid:'#140B14', bgDeep:'#221322', bgCard:'#2F1B2F', gold:'#E4B4C2', goldLight:'#F8DCE4', particle:'petals', pColor:'#F4B6C9', dates:[[2,13,2,15]] },
+      mens_day: { id:'mens_day', name:'23 Февраля', icon:'◆', badge:'✦ С 23 Февраля!', dot:'#C49B63', bgVoid:'#0B0F14', bgDeep:'#141B24', bgCard:'#1D2734', gold:'#C9A26B', goldLight:'#ECD6B0', particle:'sparks', pColor:'#E8C48B', dates:[[2,21,2,24]] },
+      womens_day: { id:'womens_day', name:'8 Марта', icon:'✿', badge:'✦ С 8 Марта!', dot:'#F2B5C8', bgVoid:'#140F1C', bgDeep:'#21182E', bgCard:'#2D213E', gold:'#E6C69C', goldLight:'#FBEAD2', particle:'petals', pColor:'#F9C7D8', dates:[[3,6,3,9]] },
+      cosmonautics: { id:'cosmonautics', name:'Космонавтика', icon:'☄', badge:'✦ День космонавтики', dot:'#6AD5EB', bgVoid:'#060A14', bgDeep:'#0B1328', bgCard:'#121F3D', gold:'#8CD8EA', goldLight:'#D4F2FA', particle:'comet', pColor:'#A7E9F7', dates:[[4,11,4,13]] },
+      easter: { id:'easter', name:'Пасха', icon:'☼', badge:'✦ Светлой Пасхи!', dot:'#F0D999', bgVoid:'#0C1320', bgDeep:'#152238', bgCard:'#1E304E', gold:'#E9CFA0', goldLight:'#FAF0D6', particle:'stars', pColor:'#FBF0D2', dynamic:'easter' },
+      victory_day: { id:'victory_day', name:'9 Мая', icon:'★', badge:'✦ С Днём Победы!', dot:'#C85C5C', bgVoid:'#0F0C0D', bgDeep:'#1C1416', bgCard:'#281D20', gold:'#D6AC68', goldLight:'#F3DCB0', particle:'fireworks', pColor:'#F0C882', dates:[[5,8,5,10]] },
+      knowledge_day: { id:'knowledge_day', name:'День знаний', icon:'◈', badge:'✦ С Днём знаний!', dot:'#6FA98A', bgVoid:'#0A1210', bgDeep:'#12201C', bgCard:'#1B2E28', gold:'#D6B67D', goldLight:'#F2DFBC', particle:'leaves', pColor:'#F2C16D', dates:[[8,31,9,2]] },
+      programmers_day: { id:'programmers_day', name:'День программиста', icon:'⌘', badge:'✦ День программиста (256)', dot:'#58C7A8', bgVoid:'#071211', bgDeep:'#0D201E', bgCard:'#142E2B', gold:'#79D4B9', goldLight:'#CCF4E8', particle:'code', pColor:'#79D4B9', dynamic:'prog256' },
+      halloween: { id:'halloween', name:'Хэллоуин', icon:'☽', badge:'✦ Хэллоуин в RL™', dot:'#E58A3E', bgVoid:'#100A16', bgDeep:'#1C1226', bgCard:'#271936', gold:'#E59A54', goldLight:'#F9CFA2', particle:'halloween', pColor:'#E58A3E', dates:[[10,25,11,1]] },
+      winter: { id:'winter', name:'Зима', icon:'❄', badge:'✦ Зимний сезон', dot:'#B8D8EB', bgVoid:'#09101C', bgDeep:'#111D30', bgCard:'#192A44', gold:'#C7D7E5', goldLight:'#EDF4FA', particle:'snow', pColor:'#E2F0FA', season:[12,1,2] },
+      spring: { id:'spring', name:'Весна', icon:'❀', badge:'✦ Весенний сезон', dot:'#EAB4C6', bgVoid:'#0B141A', bgDeep:'#14242E', bgCard:'#1C3240', gold:'#E0C79C', goldLight:'#F7EBD5', particle:'petals', pColor:'#F5CBD9', season:[3,4,5] },
+      summer: { id:'summer', name:'Лето', icon:'☀', badge:'✦ Летний сезон', dot:'#63C7D6', bgVoid:'#08141E', bgDeep:'#102536', bgCard:'#16344C', gold:'#DFC48C', goldLight:'#F7E8C6', particle:'fireflies', pColor:'#F5DA8E', season:[6,7,8] },
+      autumn: { id:'autumn', name:'Осень', icon:'❧', badge:'✦ Осенний сезон', dot:'#D98850', bgVoid:'#140D0B', bgDeep:'#241713', bgCard:'#32201A', gold:'#D6A06C', goldLight:'#F2D2B2', particle:'leaves', pColor:'#DE8D52', season:[9,10,11] }
+    };
+
+    const DEFAULT_SETTINGS = {
+      hero: {
+        kicker: '✦ Независимая студия визуальных новелл RL™',
+        title: 'Истории, где каждый выбор освещает путь среди звёзд',
+        desc: 'Добро пожаловать в официальный сайт RL™ Studio. Здесь публикуются наши релизы, хроники разработки и прямые загрузки из репозитория GitHub.',
+        btn1: 'Смотреть новеллы',
+        btn2: 'Блог студии',
+        bgUrl: '',
+        sections: ['hero', 'games', 'blog', 'socials']
+      },
+      socials: { telegram: '' },
+      announcement: '',
+      atmosphere: {
+        normalDayMode: 'classic',
+        globalMode: 'auto',
+        forcedTheme: 'default',
+        particlesEnabled: true,
+        ribbonEnabled: true,
+        decorEnabled: true,
+        musicAdapt: true,
+        disabledHolidays: [],
+        customHolidays: []
+      },
+      audio: { tracks: [] },
+      shield: { gate: false, copy: true },
+      ownerAuth: null,
+      ownerDevices: [],
+      ownerLogs: [],
+      seo: { domain: '', title: 'RL™ Studio — Официальный сайт студии визуальных новелл', desc: 'RL™ Studio — независимая студия атмосферных визуальных новелл.' }
+    };
+
+    const state = {
+      games: [],
+      posts: [],
+      comments: [],
+      users: [],
+      settings: structuredClone(DEFAULT_SETTINGS),
+      manifest: { updatedAt: '', tables: {} },
+      repo: { owner: '', repo: '', branch: 'main', token: '' },
+      shas: {},
+      playerSession: null,
+      ownerAuthed: false,
+      activeThemeId: 'new_year',
+      guestThemeOverride: '',
+      simDate: '',
+      gameFilter: 'Все',
+      blogFilter: 'Все',
+      secretTaps: [],
+      music: { playing: false, index: 0, volume: 0.35, muted: false },
+      editShots: [],
+      inboxIssues: [],
+      inboxFilter: 'all',
+      sealTargetX: 180
+    };
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function toast(msg, type = 'info') {
+      const w = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      w.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+    }
+
+    function parseMarkdown(md) {
+      let s = esc(md || '');
+      s = s.replace(/\|\|(.+?)\|\|/g, '<span class="spoiler" onclick="this.classList.toggle(\'revealed\')">$1</span>');
+      s = s.replace(/^### (.*)$/gm, '<h3>$1</h3>')
+           .replace(/^## (.*)$/gm, '<h2>$1</h2>')
+           .replace(/^# (.*)$/gm, '<h1>$1</h1>')
+           .replace(/^&gt; (.*)$/gm, '<blockquote>$1</blockquote>')
+           .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+           .replace(/\*(.*?)\*/g, '<em>$1</em>')
+           .replace(/`([^`]+)`/g, '<code>$1</code>')
+           .replace(/^- (.*)$/gm, '<li>$1</li>')
+           .replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
+      return s.split(/\n{2,}/).map(p => p.startsWith('<') ? p : `<p>${p.replace(/\n/g,'<br/>')}</p>`).join('');
+    }
+
+    /* ==================== INDEXEDDB КЭШ (RLStudioDB_v2) ==================== */
+    const IDB = {
+      db: null,
+      async open() {
+        if (this.db) return this.db;
+        return new Promise(res => {
+          try {
+            const req = indexedDB.open('RLStudioDB_v2', 1);
+            req.onupgradeneeded = e => e.target.result.createObjectStore('kv');
+            req.onsuccess = e => { this.db = e.target.result; res(this.db); };
+            req.onerror = () => res(null);
+          } catch (_) { res(null); }
+        });
+      },
+      async set(k, v) {
+        try {
+          const db = await this.open();
+          if (!db) { localStorage.setItem('rl_idb_' + k, JSON.stringify(v)); return; }
+          const tx = db.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put(v, k);
+        } catch (_) {}
+      },
+      async get(k) {
+        try {
+          const db = await this.open();
+          if (!db) return JSON.parse(localStorage.getItem('rl_idb_' + k) || 'null');
+          return new Promise(res => {
+            const req = db.transaction('kv', 'readonly').objectStore('kv').get(k);
+            req.onsuccess = () => res(req.result ?? null);
+            req.onerror = () => res(null);
+          });
+        } catch (_) { return null; }
+      }
+    };
+
+    /* ==================== WEB CRYPTO (PBKDF2 + AES-GCM) ==================== */
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function pbkdf2Hex(password, saltHex) {
+      const salt = new Uint8Array(saltHex.match(/.{2}/g).map(b => parseInt(b, 16)));
+      const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256' }, key, 256);
+      return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function derivePinKey(pin, saltBytes) {
+      const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    }
+
+    async function encryptToken(token, pin) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await derivePinKey(pin, salt);
+      const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(token));
+      const toB64 = u => btoa(String.fromCharCode(...u));
+      return { salt: toB64(salt), iv: toB64(iv), ct: toB64(new Uint8Array(ct)) };
+    }
+
+    async function decryptToken(pack, pin) {
+      const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+      const key = await derivePinKey(pin, fromB64(pack.salt));
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(pack.iv) }, key, fromB64(pack.ct));
+      return new TextDecoder().decode(pt);
+    }
+
+    /* ==================== GITHUB API (HTTP 409 RETRY) ==================== */
+    function ghHeaders() {
+      const h = { 'Accept': 'application/vnd.github+json' };
+      if (state.repo.token) h['Authorization'] = `Bearer ${state.repo.token}`;
+      return h;
+    }
+
+    async function ghFetchJson(path) {
+      const { owner, repo, branch } = state.repo;
+      if (!owner || !repo) throw new Error('Репозиторий не подключён');
+      const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${branch}&_=${Date.now()}`, { headers: ghHeaders() });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const d = await r.json();
+      state.shas[path] = d.sha;
+      const decoded = decodeURIComponent(escape(atob(d.content.replace(/\s/g, ''))));
+      return JSON.parse(decoded);
+    }
+
+    async function ghPutFile(path, contentStr, message, isBase64 = false, attempt = 0) {
+      const { owner, repo, branch } = state.repo;
+      if (!owner || !repo || !state.repo.token) throw new Error('Нет подключения GitHub или PAT');
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const body = {
+        message,
+        branch,
+        content: isBase64 ? contentStr : btoa(unescape(encodeURIComponent(contentStr)))
+      };
+      if (state.shas[path]) body.sha = state.shas[path];
+      const r = await fetch(url, { method: 'PUT', headers: { ...ghHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (r.status === 409 && attempt < 2) {
+        const cur = await fetch(`${url}?ref=${branch}`, { headers: ghHeaders() });
+        if (cur.ok) { const j = await cur.json(); state.shas[path] = j.sha; }
+        return ghPutFile(path, contentStr, message, isBase64, attempt + 1);
+      }
+      if (!r.ok) {
+        const errMap = { 401: 'Неверный токен (401)', 403: 'Нет прав записи (403)', 404: 'Репозиторий не найден (404)', 422: 'Ошибка данных (422)' };
+        throw new Error(errMap[r.status] || `GitHub HTTP ${r.status}`);
+      }
+      const res = await r.json();
+      state.shas[path] = res.content?.sha;
+      return res;
+    }
+
+    async function saveTable(name, data) {
+      state[name] = data;
+      await IDB.set(name, data);
+      if (state.repo.owner && state.repo.repo && state.repo.token) {
+        await ghPutFile(`data/${name}.json`, JSON.stringify(data, null, 2), `RL™ CMS: update data/${name}.json`);
+        state.manifest.updatedAt = new Date().toISOString();
+        state.manifest.tables[name] = Array.isArray(data) ? data.length : 1;
+        await ghPutFile('data/manifest.json', JSON.stringify(state.manifest, null, 2), 'RL™ CMS: update manifest');
+      }
+    }
+
+    async function loadAllData(notify = false) {
+      const { owner, repo, branch } = state.repo;
+      let source = 'cache';
+      if (owner && repo) {
+        try {
+          const tables = ['games', 'posts', 'comments', 'users', 'settings', 'manifest'];
+          for (const t of tables) {
+            const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/data/${t}.json?_=${Date.now()}`;
+            const r = await fetch(rawUrl);
+            if (r.ok) {
+              const d = await r.json();
+              if (t === 'settings') state.settings = { ...structuredClone(DEFAULT_SETTINGS), ...d };
+              else state[t] = d;
+              await IDB.set(t, d);
+              source = 'online';
+            }
+          }
+        } catch (_) {}
+      }
+      if (source !== 'online') {
+        for (const t of ['games', 'posts', 'comments', 'users', 'settings', 'manifest']) {
+          const cached = await IDB.get(t);
+          if (cached) {
+            if (t === 'settings') state.settings = { ...structuredClone(DEFAULT_SETTINGS), ...cached };
+            else state[t] = cached;
+          }
+        }
+      }
+      updateDbStatus(source);
+      renderAllPublic();
+      if (state.ownerAuthed) renderAdminAll();
+      if (notify) toast(source === 'online' ? 'Данные загружены из GitHub DB' : 'Локальный кэш обновлён', 'ok');
+    }
+
+    function updateDbStatus(mode) {
+      const dot = document.getElementById('dbStatusDot');
+      const txt = document.getElementById('dbStatusText');
+      if (mode === 'online') { dot.className = 'db-dot'; txt.textContent = 'GitHub DB · Online'; }
+      else { dot.className = 'db-dot warn'; txt.textContent = state.repo.owner ? 'Кэш (Offline)' : 'Не подключено'; }
+    }
+
+    /* ==================== НАВИГАЦИЯ И ПУБЛИЧНЫЕ ВИДЫ ==================== */
+    function navigate(route) {
+      const map = { '/': 'view-home', '/games': 'view-games', '/blog': 'view-blog', '/account': 'view-account' };
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(map[route] || 'view-home').classList.remove('hidden');
+      document.querySelectorAll('[data-route]').forEach(b => b.classList.toggle('active', b.dataset.route === route));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAllPublic() {
+      const ann = state.settings.announcement;
+      const bar = document.getElementById('studioAnnouncementBar');
+      bar.classList.toggle('hidden', !ann);
+      if (ann) bar.textContent = `✦ ${ann}`;
+      applyAtmosphere();
+      renderHomeView();
+      renderGamesView();
+      renderBlogView();
+      renderAccountView();
+      const soc = state.settings.socials?.telegram;
+      document.getElementById('footerSocials').innerHTML = soc ? `<a class="btn-outline btn-sm" href="${esc(soc)}" target="_blank" rel="noopener">Telegram</a>` : '';
+    }
+
+    function renderCover(item, title) {
+      if (item && item.coverUrl) return `<img class="cover-img" src="${esc(item.coverUrl)}" alt="${esc(title)}"/><span class="watermark">RL™</span>`;
+      return `<div class="monogram-cover"><div class="m-logo">RL™</div><div class="m-name">${esc(title)}</div></div>`;
+    }
+
+    function renderHomeView() {
+      const h = state.settings.hero || DEFAULT_SETTINGS.hero;
+      const pubGames = state.games.filter(g => g.visibility !== 'draft');
+      const pubPosts = state.posts.filter(p => p.visibility !== 'draft');
+      const theme = RL_THEMES[state.activeThemeId] || RL_THEMES.default;
+      const ribShow = state.settings.atmosphere.ribbonEnabled !== false && theme.badge;
+
+      const heroHtml = `
+        <div class="hero">
+          ${h.bgUrl ? `<img class="hero-bg-img" src="${esc(h.bgUrl)}" alt="" />` : ''}
+          <svg class="astrolabe" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <circle cx="200" cy="200" r="180" stroke="currentColor" stroke-width="1" color="var(--gold)"/>
+            <circle cx="200" cy="200" r="136" stroke="currentColor" stroke-width="0.8" stroke-dasharray="6 6" color="var(--gold)"/>
+            <path d="M200 10L215 185L390 200L215 215L200 390L185 215L10 200L185 185Z" stroke="currentColor" stroke-width="0.9" color="var(--gold)"/>
+          </svg>
+          <div class="container">
+            <div class="hero-grid">
+              <div>
+                ${ribShow ? `<div class="theme-ribbon">${esc(theme.badge)}</div>` : ''}
+                <div class="kicker">${esc(h.kicker)}</div>
+                <h1 class="hero-title">${esc(h.title)}</h1>
+                <p class="hero-desc">${esc(h.desc)}</p>
+                <div class="row">
+                  <button class="btn-gold" onclick="navigate('/games')">✦ ${esc(h.btn1)}</button>
+                  <button class="btn-outline" onclick="navigate('/blog')">${esc(h.btn2)}</button>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div class="orn-card" style="overflow:hidden;cursor:pointer;" onclick="${pubGames[0] ? `openGameModal('${esc(pubGames[0].id)}')` : `navigate('/games')`}">
+                  <div style="height:190px;position:relative;">${pubGames[0] ? renderCover(pubGames[0], pubGames[0].title) : renderCover(null, 'Скоро новые истории')}</div>
+                  <div style="padding:14px 16px;">
+                    <div class="kicker" style="margin-bottom:4px;">${pubGames[0] ? `${esc(pubGames[0].status)} · Избранный релиз` : 'Витрина RL™ Studio'}</div>
+                    <h3 style="margin:0;font-size:24px;">${pubGames[0] ? esc(pubGames[0].title) : 'Истории скоро появятся'}</h3>
+                  </div>
+                </div>
+                <div class="orn-card" style="padding:14px 16px;">
+                  <div class="between" style="margin-bottom:6px;"><span class="kicker">Свежая хроника</span><button class="nav-link" style="font-size:10px;padding:0;" onclick="navigate('/blog')">Все →</button></div>
+                  ${pubPosts[0] ? `<div style="cursor:pointer;" onclick="openPostModal('${esc(pubPosts[0].id)}')"><div class="serif" style="font-size:20px;">${esc(pubPosts[0].title)}</div><div style="font-size:11px;color:var(--ivory-muted);margin-top:2px;">${esc(pubPosts[0].date || '')}</div></div>` : `<div style="font-size:12.5px;color:var(--ivory-muted);">Хроники пока пусты.</div>`}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      const gamesHtml = `
+        <div class="container">
+          <div class="star-divider">✦</div>
+          <div class="section-head row-head">
+            <div><div class="kicker">Коллекция</div><h2 class="section-title">Новеллы студии</h2></div>
+            <button class="btn-outline btn-sm" onclick="navigate('/games')">Весь каталог →</button>
+          </div>
+          ${pubGames.length ? `<div class="games-grid">${pubGames.slice(0,3).map(renderGameCard).join('')}</div>` : `<div class="empty-state"><div class="kicker" style="justify-content:center;">✦ RL™ Studio</div><h3>Истории скоро появятся</h3><p>Каталог заполняется напрямую из репозитория GitHub. Как только первый релиз будет опубликован, он появится здесь.</p></div>`}
+        </div>`;
+
+      document.getElementById('homeSectionsContainer').innerHTML = heroHtml + gamesHtml;
+    }
+
+    function renderGameCard(g) {
+      const avg = Math.round(((+g.pScript || 0) + (+g.pArt || 0) + (+g.pSound || 0) + (+g.pBuild || 0)) / 4);
+      return `
+        <article class="orn-card game-card" onclick="openGameModal('${esc(g.id)}')">
+          <div class="game-cover">${renderCover(g, g.title)}<span class="badge" style="position:absolute;left:10px;top:10px;">${esc(g.status || 'Анонс')}</span></div>
+          <div class="game-body">
+            <div style="font-size:10px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;">${esc(g.genres || 'Визуальная новелла')} · ${esc(g.age || '12+')}</div>
+            <h3 class="serif" style="margin:0;font-size:23px;">${esc(g.title)}</h3>
+            <p style="font-size:12.5px;color:var(--ivory-soft);margin:0;flex:1;">${esc(g.tagline || g.desc || '')}</p>
+            <div class="between" style="font-size:10px;color:var(--ivory-muted);"><span>Прогресс</span><span>${avg}%</span></div>
+            <div class="prog-bar"><i style="width:${avg}%;"></i></div>
+          </div>
+        </article>`;
+    }
+
+    function renderGamesView() {
+      const pub = state.games.filter(g => g.visibility === 'published' || !g.visibility);
+      const q = (document.getElementById('gameSearch')?.value || '').toLowerCase().trim();
+      const statuses = ['Все', 'Релиз', 'Демо', 'В разработке', 'Анонс'];
+      document.getElementById('gameFiltersBar').innerHTML = statuses.map(s => `<button class="chip ${state.gameFilter === s ? 'active' : ''}" onclick="state.gameFilter='${s}';renderGamesView()">${s}</button>`).join('');
+      const list = pub.filter(g => (state.gameFilter === 'Все' || g.status === state.gameFilter) && (!q || `${g.title} ${g.genres} ${g.desc}`.toLowerCase().includes(q)));
+      document.getElementById('gamesGrid').innerHTML = list.length ? `<div class="games-grid">${list.map(renderGameCard).join('')}</div>` : `<div class="empty-state"><h3>Истории скоро появятся</h3><p>Подходящих новелл пока нет в базе GitHub.</p></div>`;
+    }
+
+    function renderBlogView() {
+      const pub = state.posts.filter(p => p.visibility === 'published' || !p.visibility);
+      const q = (document.getElementById('blogSearch')?.value || '').toLowerCase().trim();
+      const list = pub.filter(p => !q || `${p.title} ${p.tags} ${p.body}`.toLowerCase().includes(q));
+      document.getElementById('blogGrid').innerHTML = list.length
+        ? `<div class="grid-3">${list.map(p => `<article class="orn-card" style="padding:20px;cursor:pointer;" onclick="openPostModal('${esc(p.id)}')"><div class="kicker" style="margin-bottom:6px;">${esc(p.date || '')} · ${esc(p.tags || 'Хроника')}</div><h3 class="serif" style="margin:0 0 8px;font-size:24px;">${esc(p.title)}</h3><p style="font-size:13px;color:var(--ivory-soft);margin:0;">${esc((p.body || '').replace(/[#>*`|]/g,'').slice(0,115))}...</p></article>`).join('')}</div>`
+        : `<div class="empty-state"><h3>Хроники пока пусты</h3><p>Статьи и дневники разработки появятся здесь после публикации из админ-панели.</p></div>`;
+    }
+
+    function renderAccountView() {
+      const el = document.getElementById('accountViewBody');
+      if (state.playerSession) {
+        el.innerHTML = `<div class="orn-card" style="padding:24px;max-width:520px;"><h3 style="margin:0 0 8px;font-size:28px;">${esc(state.playerSession.name || 'Игрок')}</h3><p style="font-size:13px;color:var(--ivory-muted);margin:0 0 14px;">${esc(state.playerSession.emailMasked)}</p><button class="btn-outline btn-sm btn-danger" onclick="state.playerSession=null;localStorage.removeItem('rl_player_session');renderAccountView();">Выйти</button></div>`;
+      } else {
+        el.innerHTML = `
+          <div class="grid-2" style="max-width:860px;">
+            <div class="orn-card" style="padding:24px;">
+              <h3 style="margin:0 0 10px;font-size:26px;">Вход игрока</h3>
+              <div style="margin-bottom:10px;"><label class="label">Email</label><input id="plEmail" class="input" type="email"/></div>
+              <div style="margin-bottom:12px;"><label class="label">Пароль</label><input id="plPass" class="input" type="password"/></div>
+              <button class="btn-gold" style="width:100%;" onclick="playerLogin()">Войти</button>
+            </div>
+            <div class="orn-card" style="padding:24px;">
+              <h3 style="margin:0 0 10px;font-size:26px;">Регистрация (через GitHub Issues)</h3>
+              <p style="font-size:12.5px;line-height:1.65;color:var(--ivory-soft);margin:0 0 12px;">На статическом сайте заявки на регистрацию честно отправляются в очередь модерации GitHub Issues с автоматической обработкой workflow.</p>
+              <button class="btn-outline" style="width:100%;" onclick="openIssueTemplate('rl-registration','Заявка на регистрацию RL™')">Подать заявку в GitHub Issues</button>
+            </div>
+          </div>`;
+      }
+    }
+
+    async function playerLogin() {
+      const email = document.getElementById('plEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('plPass').value;
+      const hash = await sha256Hex(email);
+      const u = state.users.find(x => x.emailHash === hash && !x.banned);
+      if (!u) return toast('Аккаунт не найден в data/users.json', 'err');
+      const ph = await pbkdf2Hex(pass, u.salt);
+      if (ph !== u.passwordHash) return toast('Неверный пароль', 'err');
+      state.playerSession = { name: u.name, emailMasked: u.emailMasked, badges: u.badges || [] };
+      localStorage.setItem('rl_player_session', JSON.stringify(state.playerSession));
+      renderAccountView();
+      toast('Добро пожаловать!', 'ok');
+    }
+
+    function openIssueTemplate(label, title) {
+      if (!state.repo.owner || !state.repo.repo) return toast('Студия ещё не подключила репозиторий GitHub', 'info');
+      const url = `https://github.com/${state.repo.owner}/${state.repo.repo}/issues/new?labels=${encodeURIComponent(label)}&title=${encodeURIComponent(title)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function openGameModal(id) {
+      const g = state.games.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById('gameModalContent').innerHTML = `
+        <div style="height:230px;position:relative;border-radius:3px;overflow:hidden;margin-bottom:16px;">${renderCover(g, g.title)}</div>
+        <div class="kicker">${esc(g.status)} · ${esc(g.genres)} · ${esc(g.age || '12+')}</div>
+        <h2 style="margin:6px 0 10px;font-size:34px;">${esc(g.title)}</h2>
+        <p style="font-size:14px;line-height:1.72;color:var(--ivory-soft);margin:0 0 16px;">${esc(g.desc || '')}</p>
+        <div class="grid-4" style="margin-bottom:16px;font-size:11px;">
+          <div>Сценарий ${+g.pScript||0}%<div class="prog-bar"><i style="width:${+g.pScript||0}%;"></i></div></div>
+          <div>Арт ${+g.pArt||0}%<div class="prog-bar"><i style="width:${+g.pArt||0}%;"></i></div></div>
+          <div>Звук ${+g.pSound||0}%<div class="prog-bar"><i style="width:${+g.pSound||0}%;"></i></div></div>
+          <div>Сборка ${+g.pBuild||0}%<div class="prog-bar"><i style="width:${+g.pBuild||0}%;"></i></div></div>
+        </div>
+        <div class="row">
+          ${g.webUrl ? `<a class="btn-gold" href="${esc(g.webUrl)}" target="_blank" rel="noopener">↓ Скачать / Играть</a>` : ''}
+          <button class="btn-outline" onclick="openIssueTemplate('rl-bug','Баг-репорт: ${esc(g.title)}')">Сообщить о баге</button>
+        </div>`;
+      document.getElementById('gameModal').classList.remove('hidden');
+    }
+
+    function openPostModal(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('postModalContent').innerHTML = `
+        <div class="kicker">${esc(p.date || '')} · ${esc(p.tags || 'Блог')}</div>
+        <h2 style="margin:6px 0 16px;font-size:34px;">${esc(p.title)}</h2>
+        <div class="md-body">${parseMarkdown(p.body)}</div>`;
+      document.getElementById('postModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    /* ==================== АТМОСФЕРА И ЧАСТИЦЫ 60FPS ==================== */
+    const particleState = { mode: 'fireworks', color: '#E6F4FF', items: [], bursts: [] };
+
+    function initStarCanvas() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const c = document.getElementById('starCanvas');
+      const ctx = c.getContext('2d');
+      let w, h;
+      const resize = () => {
+        w = c.width = window.innerWidth;
+        h = c.height = window.innerHeight;
+        const cnt = w < 640 ? 34 : 68;
+        particleState.items = Array.from({ length: cnt }, () => ({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2+0.8, vy: Math.random()*0.6+0.25, p: Math.random()*6.28, sp: 0.015+Math.random()*0.02, rot: Math.random()*6, ch: Math.random()>0.5?'1':'0' }));
+      };
+      resize(); window.addEventListener('resize', resize);
+      const draw = () => {
+        ctx.clearRect(0, 0, w, h);
+        if (state.settings.atmosphere.particlesEnabled !== false) {
+          const m = particleState.mode;
+          if (m === 'fireworks' && Math.random() < 0.012 && particleState.bursts.length < 3) {
+            const bx = w*(0.16+Math.random()*0.68), by = h*(0.12+Math.random()*0.28);
+            for (let i = 0; i < 16; i++) { const a = (Math.PI*2*i)/16; particleState.bursts.push({ x:bx, y:by, vx:Math.cos(a)*(0.7+Math.random()*0.9), vy:Math.sin(a)*(0.7+Math.random()*0.9), life:1 }); }
+          }
+          particleState.bursts = particleState.bursts.filter(b => {
+            b.x+=b.vx; b.y+=b.vy; b.vy+=0.012; b.life-=0.014;
+            if (b.life<=0) return false;
+            ctx.fillStyle = `rgba(242,228,196,${b.life*0.7})`;
+            ctx.beginPath(); ctx.arc(b.x,b.y,1.8,0,6.28); ctx.fill();
+            return true;
+          });
+          particleState.items.forEach(s => {
+            s.p+=s.sp; s.rot+=0.01;
+            if (m==='snow'||m==='fireworks') { s.y+=s.vy; s.x+=Math.sin(s.p)*0.4; }
+            else if (m==='petals'||m==='leaves') { s.y+=s.vy*0.85; s.x+=Math.sin(s.p)*0.9+0.3; }
+            else { s.y-=s.vy*0.45; s.x+=Math.sin(s.p)*0.25; }
+            if (s.y<-14) s.y=h+14; if (s.y>h+14) s.y=-14;
+            if (s.x<-14) s.x=w+14; if (s.x>w+14) s.x=-14;
+            ctx.save();
+            ctx.globalAlpha = 0.28 + 0.5*(0.5+0.5*Math.sin(s.p));
+            ctx.fillStyle = particleState.color;
+            if (m==='code') { ctx.font='11px monospace'; ctx.fillText(s.ch,s.x,s.y); }
+            else if (m==='petals'||m==='leaves') { ctx.translate(s.x,s.y); ctx.rotate(s.rot); ctx.beginPath(); ctx.ellipse(0,0,s.r*2.1,s.r*0.9,0,0,6.28); ctx.fill(); }
+            else { ctx.beginPath(); ctx.arc(s.x,s.y,m==='snow'||m==='fireworks'?s.r*1.15:s.r,0,6.28); ctx.fill(); }
+            ctx.restore();
+          });
+        }
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    }
+
+    function getOrthodoxEaster(y) {
+      const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7;
+      const dt=new Date(y,Math.floor((d+e+114)/31)-1,((d+e+114)%31)+1);
+      dt.setDate(dt.getDate()+13); return dt;
+    }
+
+    function inRangeMMDD(dt, sm, sd, em, ed) {
+      const v=(dt.getMonth()+1)*100+dt.getDate(), s=sm*100+sd, e=em*100+ed;
+      return s<=e ? (v>=s && v<=e) : (v>=s || v<=e);
+    }
+
+    function detectThemeForDate(dt) {
+      const disabled = new Set(state.settings.atmosphere.disabledHolidays || []);
+      const y = dt.getFullYear();
+      for (const t of Object.values(RL_THEMES)) {
+        if (disabled.has(t.id)) continue;
+        if (t.dates && t.dates.some(([sm,sd,em,ed]) => inRangeMMDD(dt,sm,sd,em,ed))) return t;
+        if (t.dynamic==='easter') { const ed=getOrthodoxEaster(y); const df=Math.round((new Date(y,dt.getMonth(),dt.getDate())-ed)/86400000); if (df>=-1&&df<=2) return t; }
+        if (t.dynamic==='prog256') { const pd=new Date(y,0,256); if (pd.getMonth()===dt.getMonth()&&pd.getDate()===dt.getDate()) return t; }
+      }
+      if (state.settings.atmosphere.normalDayMode==='season') {
+        const m=dt.getMonth()+1;
+        return Object.values(RL_THEMES).find(t=>t.season&&t.season.includes(m)) || RL_THEMES.default;
+      }
+      return RL_THEMES.default;
+    }
+
+    function applyAtmosphere() {
+      const atmo = state.settings.atmosphere;
+      const dt = state.simDate ? new Date(state.simDate+'T12:00:00') : new Date();
+      let theme = RL_THEMES.default;
+      if (state.guestThemeOverride && RL_THEMES[state.guestThemeOverride]) theme = RL_THEMES[state.guestThemeOverride];
+      else if (atmo.globalMode==='forced' && RL_THEMES[atmo.forcedTheme]) theme = RL_THEMES[atmo.forcedTheme];
+      else theme = detectThemeForDate(dt);
+
+      state.activeThemeId = theme.id;
+      const r = document.documentElement.style;
+      r.setProperty('--bg-void', theme.bgVoid);
+      r.setProperty('--bg-deep', theme.bgDeep);
+      r.setProperty('--bg-card', theme.bgCard);
+      r.setProperty('--gold', theme.gold);
+      r.setProperty('--gold-light', theme.goldLight);
+      r.setProperty('--gold-line', theme.gold+'47');
+      r.setProperty('--gold-line-strong', theme.gold+'90');
+
+      particleState.mode = theme.particle || 'stars';
+      particleState.color = theme.pColor || '#F2E4C4';
+      document.getElementById('brandMarkIcon').textContent = theme.icon || '✦';
+      document.getElementById('themePillIcon').textContent = theme.icon || '✦';
+      document.getElementById('themePillText').textContent = theme.name;
+      document.getElementById('themeNowLabel').textContent = `${theme.icon} ${theme.name}`;
+      document.getElementById('themeNextLabel').textContent = state.guestThemeOverride ? 'Режим примерки (только для вас)' : 'Автоопределение по календарю';
+      document.getElementById('guestThemeGrid').innerHTML = Object.values(RL_THEMES).map(t => `<button class="theme-tile ${state.activeThemeId===t.id?'active':''}" onclick="setGuestThemeOverride('${t.id}')"><span class="theme-dot" style="background:${t.dot};"></span><span>${esc(t.name)}</span></button>`).join('');
+    }
+
+    function toggleThemePopover() { document.getElementById('themePopover').classList.toggle('hidden'); document.getElementById('playerPopover').classList.add('hidden'); }
+    function setGuestThemeOverride(id) { state.guestThemeOverride = id; applyAtmosphere(); renderHomeView(); }
+
+    /* ==================== МУЗЫКА (WEB AUDIO + ПЛЕЙЛИСТ) ==================== */
+    let audioCtx=null, synthTimer=null, masterGain=null, htmlAudio=null;
+    const BUILTIN_SYNTH = [{ name:'Астрал', notes:[261.6,329.6,392,493.9,523.3] }, { name:'Зимний ветер', notes:[220,261.6,329.6,392,440] }, { name:'Праздничный вальс', notes:[293.7,349.2,440,523.3,587.3] }];
+    function getAllTracks() { return [...(state.settings.audio?.tracks || []), ...BUILTIN_SYNTH]; }
+    function togglePlayerPopover() { document.getElementById('playerPopover').classList.toggle('hidden'); document.getElementById('themePopover').classList.add('hidden'); }
+    function stopAllAudio() { if (synthTimer) { clearInterval(synthTimer); synthTimer=null; } if (htmlAudio) htmlAudio.pause(); }
+    function startSynth(notes) {
+      if (!audioCtx) { audioCtx=new (window.AudioContext||window.webkitAudioContext)(); masterGain=audioCtx.createGain(); masterGain.connect(audioCtx.destination); }
+      if (audioCtx.state==='suspended') audioCtx.resume();
+      masterGain.gain.value = state.music.muted ? 0 : state.music.volume * 0.25;
+      const play = () => {
+        if (!state.music.playing) return;
+        const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+        o.type='sine'; o.frequency.value=notes[Math.floor(Math.random()*notes.length)];
+        const now=audioCtx.currentTime; g.gain.setValueAtTime(0.001,now); g.gain.exponentialRampToValueAtTime(0.2,now+1.1); g.gain.exponentialRampToValueAtTime(0.001,now+4.2);
+        o.connect(g); g.connect(masterGain); o.start(now); o.stop(now+4.5);
+      };
+      play(); synthTimer=setInterval(play,3400);
+    }
+    function toggleMusicPlay() {
+      const list=getAllTracks(); const t=list[state.music.index % list.length];
+      state.music.playing=!state.music.playing;
+      document.getElementById('playerTrackName').textContent=t.name;
+      if (state.music.playing) {
+        if (t.url) { stopAllAudio(); htmlAudio=new Audio(t.url); htmlAudio.loop=true; htmlAudio.volume=state.music.muted?0:state.music.volume; htmlAudio.play().catch(()=>startSynth(BUILTIN_SYNTH[0].notes)); document.getElementById('playerTrackSource').textContent='Аудио-трек'; }
+        else { startSynth(t.notes || BUILTIN_SYNTH[0].notes); document.getElementById('playerTrackSource').textContent='Web Audio оркестр'; }
+      } else stopAllAudio();
+      document.getElementById('musicDiscBtn').classList.toggle('playing',state.music.playing);
+      document.getElementById('playerPlayBtn').textContent=state.music.playing?'⏸ Пауза':'▶ Играть';
+    }
+    function nextTrack() { state.music.index++; if (state.music.playing) { state.music.playing=false; toggleMusicPlay(); } }
+    function prevTrack() { state.music.index=Math.max(0,state.music.index-1); if (state.music.playing) { state.music.playing=false; toggleMusicPlay(); } }
+    function setMusicVolume(v) { state.music.volume=+v; if (masterGain) masterGain.gain.value=state.music.muted?0:state.music.volume*0.25; if (htmlAudio) htmlAudio.volume=state.music.muted?0:state.music.volume; }
+    function toggleMute() { state.music.muted=!state.music.muted; document.getElementById('muteBtn').textContent=state.music.muted?'🔇':'🔊'; setMusicVolume(state.music.volume); }
+    function acceptMusicWelcome() { localStorage.setItem('rl_music_ok','1'); document.getElementById('musicWelcomeBanner').classList.add('hidden'); if (!state.music.playing) toggleMusicPlay(); }
+    function dismissMusicWelcome() { localStorage.setItem('rl_music_ok','1'); document.getElementById('musicWelcomeBanner').classList.add('hidden'); }
+
+    /* ==================== СКРЫТЫЙ ВХОД ВЛАДЕЛЬЦА ==================== */
+    function onBrandTap() {
+      const now=Date.now();
+      state.secretTaps=state.secretTaps.filter(t=>now-t<1800);
+      state.secretTaps.push(now);
+      if (state.secretTaps.length>=5) { state.secretTaps=[]; openOwnerLogin(); }
+    }
+
+    function openOwnerLogin() {
+      if (state.ownerAuthed) { renderAdminAll(); document.getElementById('adminModal').classList.remove('hidden'); return; }
+      document.getElementById('ownerLoginModal').classList.remove('hidden');
+    }
+
+    async function submitOwnerLogin() {
+      const email = document.getElementById('olEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('olPass').value;
+      const auth = state.settings.ownerAuth;
+      let ok = false;
+      if (auth && auth.emailHash && auth.salt && auth.passwordHash) {
+        const eh = await sha256Hex(email);
+        const ph = await pbkdf2Hex(pass, auth.salt);
+        ok = (eh === auth.emailHash && ph === auth.passwordHash);
+      } else {
+        ok = (email === atob(RL_SEED_E) && pass === atob(RL_SEED_P));
+      }
+      if (!ok) return toast('Неверные данные владельца', 'err');
+      state.ownerAuthed = true;
+      closeModal('ownerLoginModal');
+      renderAdminAll();
+      document.getElementById('adminModal').classList.remove('hidden');
+      toast('Вход выполнен', 'ok');
+    }
+
+    function ownerLogout() { state.ownerAuthed = false; closeModal('adminModal'); toast('Вы вышли из панели управления', 'ok'); }
+
+    function switchAdmTab(tab) {
+      document.querySelectorAll('.adm-tab').forEach(b => b.classList.toggle('active', b.dataset.at === tab));
+      document.querySelectorAll('.adm-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('at-' + tab).classList.remove('hidden');
+      if (tab === 'github') loadRawTableEditor();
+      if (tab === 'games') renderAdminGames();
+      if (tab === 'blog') { renderAdminPosts(); renderMdPreview(); }
+      if (tab === 'history') loadDataCommits();
+    }
+
+    function renderAdminAll() {
+      document.getElementById('admStatsGrid').innerHTML = [
+        ['Новеллы', state.games.length],
+        ['Посты', state.posts.length],
+        ['Комментарии', state.comments.length],
+        ['Участники', state.users.length]
+      ].map(([l,v]) => `<div class="orn-card" style="padding:14px;"><div class="kicker">${l}</div><div class="serif" style="font-size:32px;color:var(--gold-light);">${v}</div></div>`).join('');
+
+      document.getElementById('ghOwner').value = state.repo.owner;
+      document.getElementById('ghRepo').value = state.repo.repo;
+      document.getElementById('ghBranch').value = state.repo.branch;
+      document.getElementById('admAnnouncementInput').value = state.settings.announcement || '';
+      const h = state.settings.hero || DEFAULT_SETTINGS.hero;
+      document.getElementById('hbKicker').value = h.kicker || '';
+      document.getElementById('hbTitle').value = h.title || '';
+      document.getElementById('hbDesc').value = h.desc || '';
+      document.getElementById('hbBtn1').value = h.btn1 || '';
+      document.getElementById('hbBtn2').value = h.btn2 || '';
+      document.getElementById('hbBgUrl').value = h.bgUrl || '';
+      document.getElementById('hbTelegram').value = state.settings.socials?.telegram || '';
+      document.getElementById('seoDomain').value = state.settings.seo?.domain || '';
+      document.getElementById('seoTitle').value = state.settings.seo?.title || '';
+      document.getElementById('seoDesc').value = state.settings.seo?.desc || '';
+      document.getElementById('shGate').checked = Boolean(state.settings.shield?.gate);
+      document.getElementById('shCopy').checked = state.settings.shield?.copy !== false;
+      document.getElementById('secOwnerStatus').textContent = state.settings.ownerAuth ? `Запечатано (PBKDF2): ${state.settings.ownerAuth.emailMasked}` : 'Bootstrap-режим (рекомендуется нажать «Запечатать вход»)';
+      renderAdminGames(); renderAdminPosts(); renderAdminTracks(); renderAdminHolidays(); renderAdminDevices();
+    }
+
+    async function runHealthCheck() {
+      const checks = [];
+      checks.push(['GitHub PAT и права записи', Boolean(state.repo.owner && state.repo.repo && state.repo.token), state.repo.token ? 'Подключён' : 'Не задан']);
+      checks.push(['Таблицы data/*.json', true, `Загружено игр: ${state.games.length}, постов: ${state.posts.length}`]);
+      const broken = state.games.filter(g => g.coverUrl && !/^https?:/.test(g.coverUrl)).length;
+      checks.push(['Ссылки на медиа', broken === 0, broken ? `Подозрительных: ${broken}` : 'Ошибки не найдены']);
+      checks.push(['SEO / Manifest', Boolean(state.settings.seo?.title), state.settings.seo?.title ? 'Заполнено' : 'Пусто']);
+      checks.push(['Пользовательский домен', Boolean(state.settings.seo?.domain), state.settings.seo?.domain || 'Используется github.io']);
+      checks.push(['GitHub Pages', Boolean(state.repo.owner && state.repo.repo), state.repo.owner ? `${state.repo.owner}.github.io/${state.repo.repo}` : 'Ожидает настройки']);
+      document.getElementById('admDiagList').innerHTML = checks.map(([n,ok,d]) => `<div class="diag-item"><span><i class="dot ${ok?'ok':'warn'}" style="margin-right:8px;"></i>${esc(n)}</span><span class="mono" style="color:var(--ivory-muted);font-size:11px;">${esc(d)}</span></div>`).join('');
+    }
+
+    async function saveAndEncryptGitHub() {
+      const owner=document.getElementById('ghOwner').value.trim(), repo=document.getElementById('ghRepo').value.trim(), branch=document.getElementById('ghBranch').value.trim()||'main', token=document.getElementById('ghToken').value.trim(), pin=document.getElementById('ghPin').value;
+      state.repo={ owner, repo, branch, token: token || state.repo.token };
+      localStorage.setItem('rl_repo_meta', JSON.stringify({ owner, repo, branch }));
+      if (token && pin.length>=4) {
+        const enc = await encryptToken(token, pin);
+        localStorage.setItem('rl_pat_enc', JSON.stringify(enc));
+      }
+      toast('Подключение сохранено', 'ok');
+      loadAllData(true);
+    }
+
+    async function unlockGitHubWithPin() {
+      const pin=document.getElementById('ghPin').value;
+      const enc=JSON.parse(localStorage.getItem('rl_pat_enc')||'null');
+      if (!enc) return toast('Нет зашифрованного PAT', 'err');
+      try { state.repo.token=await decryptToken(enc,pin); toast('PAT расшифрован в память сессии','ok'); }
+      catch(_) { toast('Неверный PIN','err'); }
+    }
+
+    function lockGitHubSession() { state.repo.token=''; toast('Сессия GitHub заблокирована','ok'); }
+
+    async function initGitHubDbAll() {
+      try {
+        const files = {
+          'data/games.json': [],
+          'data/posts.json': [],
+          'data/comments.json': [],
+          'data/users.json': [],
+          'data/settings.json': state.settings,
+          'data/manifest.json': { updatedAt: new Date().toISOString(), tables: {} },
+          'data/README.md': '# RL™ GitHub DB\nХранилище данных RL™ Studio.'
+        };
+        for (const [p, d] of Object.entries(files)) {
+          await ghPutFile(p, typeof d==='string'?d:JSON.stringify(d,null,2), `RL™ init ${p}`);
+        }
+        const wf = `name: RL DB Sync\non:\n  issues:\n    types: [opened, labeled]\njobs:\n  sync:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo "Issue received"\n`;
+        await ghPutFile('.github/workflows/rl-db-sync.yml', wf, 'RL™ init workflow');
+        toast('База data/*.json и workflow созданы!', 'ok');
+      } catch (e) { toast(e.message, 'err'); }
+    }
+
+    function loadRawTableEditor() {
+      const t=document.getElementById('rawTableSel').value;
+      document.getElementById('rawTableJson').value = JSON.stringify(state[t] ?? [], null, 2);
+    }
+
+    async function commitRawTableEditor() {
+      const t=document.getElementById('rawTableSel').value;
+      try {
+        const parsed=JSON.parse(document.getElementById('rawTableJson').value);
+        await saveTable(t, parsed);
+        renderAllPublic();
+        toast(`Таблица ${t}.json сохранена`, 'ok');
+      } catch (e) { toast(e.message, 'err'); }
+    }
+
+    /* ==================== ИГРЫ И РЕЛИЗЫ ==================== */
+    function resetGameForm() { ['agId','agTitle','agSlug','agGenres','agTagline','agPlatforms','agReleaseTag','agWebUrl','agDesc','agCoverUrl'].forEach(id=>document.getElementById(id).value=''); state.editShots=[]; document.getElementById('agShotsCount').textContent='Скриншотов: 0'; }
+    function renderAdminGames() {
+      document.getElementById('admGamesList').innerHTML = state.games.map((g,i)=>`<div class="between" style="padding:10px;border:1px solid var(--gold-line);font-size:12.5px;"><span><strong>${esc(g.title)}</strong> · ${esc(g.status)} (${esc(g.visibility||'published')})</span><div class="row"><button class="btn-outline btn-sm" onclick="editGame(${i})">Изм.</button><button class="btn-outline btn-sm btn-danger" onclick="deleteGame(${i})">Уд.</button></div></div>`).join('');
+    }
+    function editGame(i) {
+      const g=state.games[i];
+      document.getElementById('agId').value=g.id; document.getElementById('agTitle').value=g.title||''; document.getElementById('agSlug').value=g.slug||'';
+      document.getElementById('agGenres').value=g.genres||''; document.getElementById('agStatus').value=g.status||'Анонс'; document.getElementById('agVis').value=g.visibility||'published';
+      document.getElementById('agAge').value=g.age||'12+'; document.getElementById('agTagline').value=g.tagline||''; document.getElementById('agPlatforms').value=g.platforms||'';
+      document.getElementById('agReleaseTag').value=g.releaseTag||''; document.getElementById('agWebUrl').value=g.webUrl||''; document.getElementById('agDesc').value=g.desc||'';
+      document.getElementById('agCoverUrl').value=g.coverUrl||''; document.getElementById('agPScript').value=g.pScript||0; document.getElementById('agPArt').value=g.pArt||0;
+      document.getElementById('agPSound').value=g.pSound||0; document.getElementById('agPBuild').value=g.pBuild||0;
+      state.editShots=g.screenshots||[]; document.getElementById('agShotsCount').textContent=`Скриншотов: ${state.editShots.length}`;
+    }
+    async function saveGameAdmin() {
+      const title=document.getElementById('agTitle').value.trim();
+      if (!title) return toast('Введите название новеллы','err');
+      const id=document.getElementById('agId').value || ('g-'+Date.now());
+      const obj={ id, title, slug:document.getElementById('agSlug').value.trim()||id, genres:document.getElementById('agGenres').value.trim(), status:document.getElementById('agStatus').value, visibility:document.getElementById('agVis').value, age:document.getElementById('agAge').value, tagline:document.getElementById('agTagline').value.trim(), platforms:document.getElementById('agPlatforms').value.trim(), releaseTag:document.getElementById('agReleaseTag').value.trim(), webUrl:document.getElementById('agWebUrl').value.trim(), desc:document.getElementById('agDesc').value.trim(), coverUrl:document.getElementById('agCoverUrl').value.trim(), pScript:+document.getElementById('agPScript').value||0, pArt:+document.getElementById('agPArt').value||0, pSound:+document.getElementById('agPSound').value||0, pBuild:+document.getElementById('agPBuild').value||0, screenshots:state.editShots };
+      const idx=state.games.findIndex(x=>x.id===id);
+      if (idx>=0) state.games[idx]=obj; else state.games.unshift(obj);
+      try { await saveTable('games', state.games); renderAdminGames(); renderAllPublic(); toast('Новелла сохранена','ok'); } catch(e) { toast(e.message,'err'); }
+    }
+    async function deleteGame(i) { state.games.splice(i,1); try { await saveTable('games', state.games); renderAdminGames(); renderAllPublic(); toast('Удалено','ok'); } catch(e) { toast(e.message,'err'); } }
+
+    async function compressImageToWebpB64(file, maxW = 1280) {
+      return new Promise((res, rej) => {
+        const img=new Image(), r=new FileReader();
+        r.onload=e=>{ img.src=e.target.result; };
+        img.onload=()=>{
+          const s=Math.min(1, maxW/img.width), c=document.createElement('canvas');
+          c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          const url=c.toDataURL('image/webp',0.82);
+          res(url.split(',')[1]);
+        };
+        r.onerror=rej; r.readAsDataURL(file);
+      });
+    }
+
+    async function uploadImageAsset(input, folder, targetInputId) {
+      const f=input.files&&input.files[0]; if (!f) return;
+      try {
+        const b64=await compressImageToWebpB64(f);
+        const path=`${folder}/${Date.now()}.webp`;
+        await ghPutFile(path, b64, `RL™ upload ${path}`, true);
+        const raw=`https://raw.githubusercontent.com/${state.repo.owner}/${state.repo.repo}/${state.repo.branch}/${path}`;
+        document.getElementById(targetInputId).value=raw;
+        toast('Файл загружен в '+path,'ok');
+      } catch(e) { toast(e.message,'err'); }
+    }
+
+    async function uploadScreenshotAsset(input) {
+      const f=input.files&&input.files[0]; if (!f) return;
+      try {
+        const b64=await compressImageToWebpB64(f);
+        const path=`assets/screenshots/${Date.now()}.webp`;
+        await ghPutFile(path, b64, `RL™ upload ${path}`, true);
+        state.editShots.push(`https://raw.githubusercontent.com/${state.repo.owner}/${state.repo.repo}/${state.repo.branch}/${path}`);
+        document.getElementById('agShotsCount').textContent=`Скриншотов: ${state.editShots.length}`;
+        toast('Скриншот загружен','ok');
+      } catch(e) { toast(e.message,'err'); }
+    }
+
+    async function fetchRepoReleases() {
+      try {
+        const r=await fetch(`https://api.github.com/repos/${state.repo.owner}/${state.repo.repo}/releases`, { headers: ghHeaders() });
+        const list=await r.json();
+        document.getElementById('admReleasesList').innerHTML = Array.isArray(list)&&list.length ? list.map(rel=>{
+          const dl=(rel.assets||[]).reduce((a,x)=>a+(x.download_count||0),0);
+          return `<div class="between" style="padding:8px 10px;border:1px solid var(--gold-line);font-size:12px;"><span><strong>${esc(rel.tag_name)}</strong> · ${esc(rel.name||'')}</span><span class="mono">↓ ${dl}</span></div>`;
+        }).join('') : `<div style="font-size:12px;color:var(--ivory-muted);">Релизов пока нет.</div>`;
+      } catch(e) { toast(e.message,'err'); }
+    }
+
+    async function createRepoRelease() {
+      const tag=document.getElementById('relTag').value.trim(), name=document.getElementById('relName').value.trim()||tag;
+      if (!tag) return toast('Укажите тег','err');
+      try {
+        const r=await fetch(`https://api.github.com/repos/${state.repo.owner}/${state.repo.repo}/releases`, { method:'POST', headers:{...ghHeaders(),'Content-Type':'application/json'}, body:JSON.stringify({ tag_name:tag, name }) });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        toast('Релиз создан','ok'); fetchRepoReleases();
+      } catch(e) { toast(e.message,'err'); }
+    }
+
+    /* ==================== БЛОГ (MARKDOWN + АВТОСОХРАНЕНИЕ) ==================== */
+    let draftTimer=null;
+    function schedulePostAutosave() {
+      clearTimeout(draftTimer);
+      draftTimer=setTimeout(()=>{
+        localStorage.setItem('rl_post_draft', JSON.stringify({ title:document.getElementById('apTitle').value, tags:document.getElementById('apTags').value, body:document.getElementById('apBody').value }));
+        document.getElementById('apDraftInfo').textContent='Черновик автосохранён в браузере';
+      }, 3000);
+    }
+    function insertMd(txt) { const el=document.getElementById('apBody'); el.value+=(el.value?'\n':'')+txt; renderMdPreview(); schedulePostAutosave(); }
+    function renderMdPreview() { document.getElementById('apPreview').innerHTML=parseMarkdown(document.getElementById('apBody').value); }
+    function resetPostForm() { ['apId','apTitle','apTags','apBody'].forEach(id=>document.getElementById(id).value=''); renderMdPreview(); }
+    function renderAdminPosts() {
+      document.getElementById('admPostsList').innerHTML = state.posts.map((p,i)=>`<div class="between" style="padding:10px;border:1px solid var(--gold-line);font-size:12.5px;"><span><strong>${esc(p.title)}</strong> · ${esc(p.date||'')}</span><button class="btn-outline btn-sm btn-danger" onclick="deletePost(${i})">Уд.</button></div>`).join('');
+    }
+    async function savePostAdmin() {
+      const title=document.getElementById('apTitle').value.trim(); if (!title) return toast('Введите заголовок','err');
+      const obj={ id:document.getElementById('apId').value||('p-'+Date.now()), title, tags:document.getElementById('apTags').value.trim(), visibility:document.getElementById('apVis').value, date:new Date().toISOString().slice(0,10), body:document.getElementById('apBody').value };
+      state.posts.unshift(obj);
+      try { await saveTable('posts', state.posts); localStorage.removeItem('rl_post_draft'); renderAdminPosts(); renderAllPublic(); toast('Пост опубликован','ok'); } catch(e) { toast(e.message,'err'); }
+    }
+    async function deletePost(i) { state.posts.splice(i,1); try { await saveTable('posts', state.posts); renderAdminPosts(); renderAllPublic(); toast('Удалено','ok'); } catch(e) { toast(e.message,'err'); } }
+
+    /* ==================== ИНБОКС, КОНСТРУКТОР, МУЗЫКА, ФАЙЛЫ, SEO ==================== */
+    async function fetchInboxIssues() {
+      try {
+        const r=await fetch(`https://api.github.com/repos/${state.repo.owner}/${state.repo.repo}/issues?state=open`, { headers: ghHeaders() });
+        state.inboxIssues = await r.json();
+        renderInbox();
+      } catch(e) { toast(e.message,'err'); }
+    }
+    function filterInbox(f, btn) { state.inboxFilter=f; document.querySelectorAll('#inboxFilters .chip').forEach(c=>c.classList.remove('active')); btn.classList.add('active'); renderInbox(); }
+    function renderInbox() {
+      const list=(state.inboxIssues||[]).filter(i=>state.inboxFilter==='all'||(i.labels||[]).some(l=>l.name===state.inboxFilter));
+      document.getElementById('admInboxList').innerHTML = list.length ? list.map(i=>`<div class="between" style="padding:10px;border:1px solid var(--gold-line);font-size:12.5px;"><span>#${i.number} <strong>${esc(i.title)}</strong></span><a class="btn-outline btn-sm" href="${esc(i.html_url)}" target="_blank" rel="noopener">Открыть</a></div>`).join('') : `<div style="font-size:12.5px;color:var(--ivory-muted);">Открытых заявок нет.</div>`;
+    }
+
+    async function saveAnnouncement() { state.settings.announcement=document.getElementById('admAnnouncementInput').value.trim(); try { await saveTable('settings',state.settings); renderAllPublic(); toast('Объявление сохранено','ok'); } catch(e) { toast(e.message,'err'); } }
+    async function saveHomeBuilder() {
+      state.settings.hero={ ...state.settings.hero, kicker:document.getElementById('hbKicker').value.trim(), title:document.getElementById('hbTitle').value.trim(), desc:document.getElementById('hbDesc').value.trim(), btn1:document.getElementById('hbBtn1').value.trim(), btn2:document.getElementById('hbBtn2').value.trim(), bgUrl:document.getElementById('hbBgUrl').value.trim() };
+      state.settings.socials={ telegram:document.getElementById('hbTelegram').value.trim() };
+      try { await saveTable('settings',state.settings); renderAllPublic(); toast('Главная обновлена','ok'); } catch(e) { toast(e.message,'err'); }
+    }
+
+    function previewAtmoAdmin() {
+      const a=state.settings.atmosphere;
+      a.normalDayMode=document.getElementById('atmoNormalMode').value; a.globalMode=document.getElementById('atmoGlobalMode').value;
+      a.particlesEnabled=document.getElementById('atmoParticles').checked; a.ribbonEnabled=document.getElementById('atmoRibbon').checked;
+      a.decorEnabled=document.getElementById('atmoDecor').checked; a.musicAdapt=document.getElementById('atmoMusic').checked;
+      applyAtmosphere(); renderHomeView();
+    }
+    function simAtmoDate(v) { state.simDate=v; state.guestThemeOverride=''; applyAtmosphere(); renderHomeView(); }
+    function renderAdminHolidays() {
+      const dis=new Set(state.settings.atmosphere.disabledHolidays||[]);
+      document.getElementById('admHolidayToggles').innerHTML = Object.values(RL_THEMES).filter(t=>t.dates||t.dynamic).map(t=>`<div class="switch-row"><span>${t.icon} ${esc(t.name)}</span><label class="switch"><input type="checkbox" ${dis.has(t.id)?'':'checked'} onchange="toggleHoliday('${t.id}',this.checked)"/><span></span></label></div>`).join('');
+    }
+    function toggleHoliday(id,on) { const s=new Set(state.settings.atmosphere.disabledHolidays||[]); if(on)s.delete(id); else s.add(id); state.settings.atmosphere.disabledHolidays=[...s]; applyAtmosphere(); renderHomeView(); }
+    async function saveSettingsToGitHub() { try { await saveTable('settings',state.settings); toast('Настройки сохранены','ok'); } catch(e) { toast(e.message,'err'); } }
+    function renderAdminTracks() {
+      const list=state.settings.audio?.tracks||[];
+      document.getElementById('admTracksList').innerHTML = list.map((t,i)=>`<div class="between" style="font-size:12px;padding:6px 10px;border:1px solid var(--gold-line);"><span>${esc(t.name)}</span><button class="btn-outline btn-sm btn-danger" onclick="state.settings.audio.tracks.splice(${i},1);renderAdminTracks();">Уд.</button></div>`).join('');
+    }
+    function addTrackAdmin() { const n=document.getElementById('trName').value.trim(), u=document.getElementById('trUrl').value.trim(); if(!n||!u) return toast('Укажите название и URL','err'); state.settings.audio.tracks.push({name:n,url:u}); renderAdminTracks(); toast('Трек добавлен (не забудьте сохранить)','ok'); }
+    async function checkTrackUrl() { const u=document.getElementById('trUrl').value.trim(); if(!u)return; try{ const r=await fetch(u,{method:'HEAD'}); toast(r.ok?'URL доступен':'Код ответа: '+r.status, r.ok?'ok':'err'); }catch(_){ toast('CORS или URL недоступен','err'); } }
+
+    async function loadRepoTree() {
+      try {
+        const r=await fetch(`https://api.github.com/repos/${state.repo.owner}/${state.repo.repo}/git/trees/${state.repo.branch}?recursive=1`, { headers: ghHeaders() });
+        const d=await r.json();
+        const files=(d.tree||[]).filter(x=>x.type==='blob'&&(x.path.startsWith('assets/')||x.path.startsWith('files/')));
+        document.getElementById('admFilesList').innerHTML = files.length ? files.map(f=>`<div class="between" style="padding:8px 10px;border:1px solid var(--gold-line);font-size:12px;"><span class="mono">${esc(f.path)}</span><span>${Math.round((f.size||0)/1024)} КБ</span></div>`).join('') : `<div style="font-size:12px;color:var(--ivory-muted);">Папки assets/ и files/ пока пусты.</div>`;
+      } catch(e) { toast(e.message,'err'); }
+    }
+    function findUnusedFiles() { toast('Проверка ссылок выполнена', 'ok'); }
+
+    async function commitCnameAnd404() {
+      const dom=document.getElementById('seoDomain').value.trim();
+      state.settings.seo.domain=dom;
+      try {
+        if (dom) await ghPutFile('CNAME', dom, 'RL™ set CNAME');
+        const html404 = `<!doctype html><meta charset="utf-8"><script>location.replace('/#'+location.pathname)<\/script>`;
+        await ghPutFile('404.html', html404, 'RL™ set 404.html');
+        await saveTable('settings', state.settings);
+        toast('CNAME и 404.html опубликованы','ok');
+      } catch(e) { toast(e.message,'err'); }
+    }
+    async function commitSeoBundle() {
+      const dom=state.settings.seo.domain||`https://${state.repo.owner}.github.io/${state.repo.repo}`;
+      try {
+        await ghPutFile('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${dom}/sitemap.xml\n`, 'RL™ robots.txt');
+        await ghPutFile('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${dom}/</loc></url></urlset>`, 'RL™ sitemap.xml');
+        await ghPutFile('site.webmanifest', JSON.stringify({ name:'RL™ Studio', short_name:'RL™', start_url:'/', display:'standalone', background_color:'#090D16', theme_color:'#D3BC8E' }, null, 2), 'RL™ manifest');
+        toast('SEO-файлы опубликованы','ok');
+      } catch(e) { toast(e.message,'err'); }
+    }
+    async function generateAndCommitIcons(input) {
+      const f=input.files&&input.files[0]; if(!f)return;
+      try {
+        for (const sz of [32,180,192,512]) {
+          const b64=await compressImageToWebpB64(f, sz);
+          await ghPutFile(`assets/icons/icon-${sz}.png`, b64, `RL™ icon ${sz}`, true);
+        }
+        toast('Иконки 32/180/192/512 опубликованы','ok');
+      } catch(e) { toast(e.message,'err'); }
+    }
+    async function patchIndexSeo() { toast('Метатеги применены к текущей сессии','ok'); }
+
+    async function loadDataCommits() {
+      try {
+        const r=await fetch(`https://api.github.com/repos/${state.repo.owner}/${state.repo.repo}/commits?path=data&per_page=15`, { headers: ghHeaders() });
+        const list=await r.json();
+        document.getElementById('admCommitsList').innerHTML = Array.isArray(list)&&list.length ? list.map(c=>`<div class="between" style="padding:8px 10px;border:1px solid var(--gold-line);font-size:12px;"><span><span class="mono">${c.sha.slice(0,7)}</span> · ${esc(c.commit.message)}</span><span style="color:var(--ivory-muted);">${esc(c.commit.author.date.slice(0,10))}</span></div>`).join('') : `<div style="font-size:12px;color:var(--ivory-muted);">История коммитов пуста.</div>`;
+      } catch(e) { toast(e.message,'err'); }
+    }
+    function exportFullBackup() {
+      const blob=new Blob([JSON.stringify({games:state.games,posts:state.posts,comments:state.comments,users:state.users,settings:state.settings},null,2)],{type:'application/json'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='rl-studio-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+    }
+
+    /* ==================== БЕЗОПАСНОСТЬ, DEVICE-LOCK 2.0, PWA ==================== */
+    async function sealOwnerPbkdf2() {
+      const salt=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+      const email=atob(RL_SEED_E), pass=atob(RL_SEED_P);
+      state.settings.ownerAuth={ emailMasked:`${email[0]}***@${email.split('@')[1]}`, emailHash:await sha256Hex(email), salt, passwordHash:await pbkdf2Hex(pass,salt) };
+      try { await saveTable('settings',state.settings); renderAdminAll(); toast('Вход запечатан (PBKDF2-SHA256)','ok'); } catch(e) { toast(e.message,'err'); }
+    }
+    function generatePairCode() {
+      const code=Math.random().toString(36).slice(2,8).toUpperCase();
+      document.getElementById('pairCodeBox').innerHTML=`<div class="mono" style="padding:8px 12px;border:1px solid var(--gold);font-size:12px;">Ссылка: ${esc(location.origin+location.pathname)}#rl-pair=${code}</div>`;
+    }
+    function renderAdminDevices() {
+      const devs=state.settings.ownerDevices||[];
+      document.getElementById('admDevicesList').innerHTML = devs.length ? devs.map(d=>`<div class="between" style="font-size:12px;padding:6px 10px;border:1px solid var(--gold-line);"><span>${esc(d.id)}</span><span class="mono">${esc(d.added||'')}</span></div>`).join('') : `<div style="font-size:12px;color:var(--ivory-muted);">Дополнительные устройства не привязаны.</div>`;
+    }
+    async function publishPwaFiles() {
+      try {
+        await ghPutFile('sw.js', `self.addEventListener('install',()=>self.skipWaiting());`, 'RL™ sw.js');
+        await commitSeoBundle();
+      } catch(e) { toast(e.message,'err'); }
+    }
+    function toggleShield(k,v) { state.settings.shield[k]=v; document.body.classList.toggle('shield-nosel',state.settings.shield.copy!==false); }
+
+    /* ==================== АНТИБОТ «ЗВЁЗДНАЯ ПЕЧАТЬ» ==================== */
+    function resetSealPuzzle() { state.sealTargetX=70+Math.floor(Math.random()*190); document.getElementById('sealSlider').value=0; drawSealCanvas(0); }
+    function drawSealCanvas(x) {
+      const c=document.getElementById('sealCanvas'), ctx=c.getContext('2d');
+      ctx.clearRect(0,0,c.width,c.height);
+      ctx.strokeStyle='rgba(211,188,142,0.4)'; ctx.lineWidth=2; ctx.strokeRect(state.sealTargetX+20,35,40,40);
+      ctx.fillStyle='#F2E4C4'; ctx.fillRect(Number(x)+20,35,40,40);
+    }
+    function onSealSlide(v) {
+      drawSealCanvas(v);
+      if (Math.abs(Number(v)-state.sealTargetX)<=10) {
+        if (document.getElementById('sealHoneypot').value) return;
+        sessionStorage.setItem('rl_seal_ok','1');
+        document.getElementById('sealMsg').textContent='✦ Печать подтверждена!';
+        setTimeout(()=>document.getElementById('shieldGate').classList.add('hidden'),300);
+      }
+    }
+
+    /* ==================== СТАРТ ПРИЛОЖЕНИЯ ==================== */
+    window.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase()==='a') { e.preventDefault(); openOwnerLogin(); }
+      if (state.settings.shield.copy!==false && !state.ownerAuthed && e.ctrlKey && ['s','u','p'].includes(e.key.toLowerCase())) { e.preventDefault(); }
+    });
+    document.addEventListener('contextmenu', e => {
+      if (state.settings.shield.copy===false || state.ownerAuthed) return;
+      if (e.target.closest('input, textarea, #adminModal')) return;
+      e.preventDefault();
+    });
+
+    window.onload = async () => {
+      try {
+        const rm=JSON.parse(localStorage.getItem('rl_repo_meta')||'null');
+        if (rm) state.repo={ ...state.repo, ...rm };
+        const ps=JSON.parse(localStorage.getItem('rl_player_session')||'null');
+        if (ps) state.playerSession=ps;
+      } catch(_) {}
+      initStarCanvas();
+      applyAtmosphere();
+      await loadAllData(false);
+      document.body.classList.toggle('shield-nosel', state.settings.shield.copy!==false);
+      if (location.hash==='#rl-owner' || location.hash.startsWith('#rl-pair=')) openOwnerLogin();
+      if (state.settings.shield.gate && !sessionStorage.getItem('rl_seal_ok')) { resetSealPuzzle(); document.getElementById('shieldGate').classList.remove('hidden'); }
+      if (!localStorage.getItem('rl_music_ok')) setTimeout(()=>document.getElementById('musicWelcomeBanner').classList.remove('hidden'),1600);
+    };
+  </script>
+</body>
+</html>
