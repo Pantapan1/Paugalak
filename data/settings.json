@@ -1,4 +1,34 @@
 {
+  "slots": {
+    "hero_badge": {
+      "url": "./assets/slots/hero_badge.png?t=1798451541518",
+      "fit": "contain",
+      "pos": "left center"
+    }
+  },
+  "links": [
+    {
+      "id": "lk_games",
+      "title": "Каталог новелл",
+      "sub": "Релизы и демо",
+      "url": "#/games",
+      "slot": "link_banner_games"
+    },
+    {
+      "id": "lk_blog",
+      "title": "Блог и девлоги",
+      "sub": "Новости и арты",
+      "url": "#/blog",
+      "slot": "link_banner_blog"
+    },
+    {
+      "id": "lk_gh",
+      "title": "GitHub Releases",
+      "sub": "Прямые загрузки сборок",
+      "url": "https://github.com/pantapan1/Paugalak/releases",
+      "slot": "link_banner_gh"
+    }
+  ],
   "hero": {
     "kicker": "✦ Независимая студия визуальных новелл RL™",
     "title": "Истории, где каждый выбор освещает путь среди звёзд",
@@ -13,10 +43,6 @@
       "socials"
     ]
   },
-  "socials": {
-    "telegram": ""
-  },
-  "announcement": "",
   "atmosphere": {
     "normalDayMode": "classic",
     "globalMode": "auto",
@@ -28,19 +54,27 @@
     "disabledHolidays": [],
     "customHolidays": []
   },
-  "audio": {
+  "music": {
     "tracks": []
   },
   "shield": {
     "gate": false,
     "copy": true
   },
-  "ownerAuth": null,
-  "ownerDevices": [],
-  "ownerLogs": [],
+  "banner": "",
   "seo": {
     "domain": "",
     "title": "RL™ Studio — Официальный сайт студии визуальных новелл",
     "desc": "RL™ Studio — независимая студия атмосферных визуальных новелл."
-  }
+  },
+  "socials": {
+    "telegram": ""
+  },
+  "announcement": "",
+  "audio": {
+    "tracks": []
+  },
+  "ownerAuth": null,
+  "ownerDevices": [],
+  "ownerLogs": []
 }
