@@ -4,6 +4,11 @@
       "url": "./assets/slots/hero_badge.png?t=1798451541518",
       "fit": "contain",
       "pos": "left center"
+    },
+    "hero_mascot": {
+      "url": "./assets/slots/hero_mascot.png?t=1798451561310",
+      "fit": "contain",
+      "pos": "bottom center"
     }
   },
   "links": [
