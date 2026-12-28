@@ -1,0 +1,8 @@
+{
+  "name": "RL™ Studio",
+  "short_name": "RL™",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#6ECAD0",
+  "background_color": "#F2F9FB"
+}
